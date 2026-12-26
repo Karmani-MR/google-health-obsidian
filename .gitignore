@@ -1,0 +1,37 @@
+.env
+.env.*
+!.env.example
+client_secret*.json
+credentials*.json
+token*.json
+*.token
+*.pem
+*.key
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+# local state, logs, reports and any generated notes
+state/
+.state/
+logs/
+reports/
+*.sqlite*
+*.log
+*.log.*
+*.preview.md
+backups/
+config.toml
+.DS_Store
+/vault/
+/fixture-vault/
+/pilot-output/
+**/16 Health/
+# health data, wherever it ends up
+daily.json
+workouts.json
+takeout-*.zip
+**/Medical Records/

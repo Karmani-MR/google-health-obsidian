@@ -1,0 +1,68 @@
+{
+  "dataPoints": [
+    {
+      "dataPointName": "users/me/dataTypes/sleep/dataPoints/fake-sleep-7",
+      "sleep": {
+        "interval": {
+          "startTime": "2031-01-15T23:45:00Z",
+          "startUtcOffset": "-18000s",
+          "endTime": "2031-01-16T01:00:00Z",
+          "endUtcOffset": "-18000s",
+          "civilStartTime": {
+            "date": {
+              "year": 2031,
+              "month": 1,
+              "day": 15
+            },
+            "time": {
+              "hours": 18,
+              "minutes": 45
+            }
+          },
+          "civilEndTime": {
+            "date": {
+              "year": 2031,
+              "month": 1,
+              "day": 15
+            },
+            "time": {
+              "hours": 20
+            }
+          }
+        },
+        "type": "CLASSIC",
+        "stages": [
+          {
+            "startTime": "2031-01-15T23:45:00Z",
+            "startUtcOffset": "-18000s",
+            "endTime": "2031-01-16T01:00:00Z",
+            "endUtcOffset": "-18000s",
+            "type": "ASLEEP"
+          }
+        ],
+        "metadata": {
+          "processed": true,
+          "nap": true,
+          "mainSleep": false,
+          "stagesStatus": "REJECTED_NAP"
+        },
+        "summary": {
+          "minutesInSleepPeriod": "75",
+          "minutesAsleep": "75",
+          "minutesAwake": "0",
+          "minutesToFallAsleep": "0",
+          "minutesAfterWakeUp": "0",
+          "stagesSummary": [
+            {
+              "type": "ASLEEP",
+              "minutes": "75",
+              "count": "1"
+            }
+          ]
+        },
+        "createTime": "2031-01-16T01:09:00Z",
+        "updateTime": "2031-01-16T01:09:00Z"
+      }
+    }
+  ]
+}

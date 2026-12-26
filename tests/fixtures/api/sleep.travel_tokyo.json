@@ -1,0 +1,92 @@
+{
+  "dataPoints": [
+    {
+      "dataPointName": "users/me/dataTypes/sleep/dataPoints/fake-sleep-8",
+      "sleep": {
+        "interval": {
+          "startTime": "2031-01-14T14:30:00Z",
+          "startUtcOffset": "32400s",
+          "endTime": "2031-01-14T22:00:00Z",
+          "endUtcOffset": "32400s",
+          "civilStartTime": {
+            "date": {
+              "year": 2031,
+              "month": 1,
+              "day": 14
+            },
+            "time": {
+              "hours": 23,
+              "minutes": 30
+            }
+          },
+          "civilEndTime": {
+            "date": {
+              "year": 2031,
+              "month": 1,
+              "day": 15
+            },
+            "time": {
+              "hours": 7
+            }
+          }
+        },
+        "type": "STAGES",
+        "stages": [
+          {
+            "startTime": "2031-01-14T14:30:00Z",
+            "startUtcOffset": "32400s",
+            "endTime": "2031-01-14T18:30:00Z",
+            "endUtcOffset": "32400s",
+            "type": "LIGHT"
+          },
+          {
+            "startTime": "2031-01-14T18:30:00Z",
+            "startUtcOffset": "32400s",
+            "endTime": "2031-01-14T20:00:00Z",
+            "endUtcOffset": "32400s",
+            "type": "DEEP"
+          },
+          {
+            "startTime": "2031-01-14T20:00:00Z",
+            "startUtcOffset": "32400s",
+            "endTime": "2031-01-14T22:00:00Z",
+            "endUtcOffset": "32400s",
+            "type": "REM"
+          }
+        ],
+        "metadata": {
+          "stagesStatus": "SUCCEEDED",
+          "processed": true,
+          "nap": false,
+          "mainSleep": true
+        },
+        "summary": {
+          "minutesInSleepPeriod": "450",
+          "minutesAsleep": "450",
+          "minutesAwake": "0",
+          "minutesToFallAsleep": "0",
+          "minutesAfterWakeUp": "0",
+          "stagesSummary": [
+            {
+              "type": "LIGHT",
+              "minutes": "240",
+              "count": "1"
+            },
+            {
+              "type": "DEEP",
+              "minutes": "90",
+              "count": "1"
+            },
+            {
+              "type": "REM",
+              "minutes": "120",
+              "count": "1"
+            }
+          ]
+        },
+        "createTime": "2031-01-14T22:09:00Z",
+        "updateTime": "2031-01-14T22:09:00Z"
+      }
+    }
+  ]
+}

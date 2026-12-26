@@ -1,0 +1,17 @@
+{
+  "dataPoints": [
+    {
+      "dailyOxygenSaturation": {
+        "date": {
+          "year": 2031,
+          "month": 1,
+          "day": 15
+        },
+        "averagePercentage": 96.6,
+        "lowerBoundPercentage": 93.3,
+        "upperBoundPercentage": 99.1,
+        "standardDeviationPercentage": 1.1
+      }
+    }
+  ]
+}

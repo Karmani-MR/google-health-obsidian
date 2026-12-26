@@ -1,0 +1,81 @@
+{
+  "dataPoints": [
+    {
+      "dataPointName": "users/me/dataTypes/sleep/dataPoints/fake-sleep-2",
+      "sleep": {
+        "interval": {
+          "startTime": "2031-01-15T19:00:00Z",
+          "startUtcOffset": "-18000s",
+          "endTime": "2031-01-15T19:45:00Z",
+          "endUtcOffset": "-18000s",
+          "civilStartTime": {
+            "date": {
+              "year": 2031,
+              "month": 1,
+              "day": 15
+            },
+            "time": {
+              "hours": 14
+            }
+          },
+          "civilEndTime": {
+            "date": {
+              "year": 2031,
+              "month": 1,
+              "day": 15
+            },
+            "time": {
+              "hours": 14,
+              "minutes": 45
+            }
+          }
+        },
+        "type": "CLASSIC",
+        "stages": [
+          {
+            "startTime": "2031-01-15T19:00:00Z",
+            "startUtcOffset": "-18000s",
+            "endTime": "2031-01-15T19:40:00Z",
+            "endUtcOffset": "-18000s",
+            "type": "ASLEEP"
+          },
+          {
+            "startTime": "2031-01-15T19:40:00Z",
+            "startUtcOffset": "-18000s",
+            "endTime": "2031-01-15T19:45:00Z",
+            "endUtcOffset": "-18000s",
+            "type": "RESTLESS"
+          }
+        ],
+        "metadata": {
+          "processed": true,
+          "nap": true,
+          "mainSleep": false,
+          "stagesStatus": "REJECTED_NAP"
+        },
+        "summary": {
+          "minutesInSleepPeriod": "45",
+          "minutesAsleep": "40",
+          "minutesAwake": "5",
+          "minutesToFallAsleep": "0",
+          "minutesAfterWakeUp": "0",
+          "stagesSummary": [
+            {
+              "type": "ASLEEP",
+              "minutes": "40",
+              "count": "1"
+            },
+            {
+              "type": "RESTLESS",
+              "minutes": "5",
+              "count": "1"
+            }
+          ]
+        },
+        "createTime": "2031-01-15T19:54:00Z",
+        "updateTime": "2031-01-15T19:54:00Z"
+      }
+    }
+  ],
+  "nextPageToken": "fake-page-token-2"
+}

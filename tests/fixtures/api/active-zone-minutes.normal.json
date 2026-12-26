@@ -1,0 +1,27 @@
+{
+  "rollupDataPoints": [
+    {
+      "civilStartTime": {
+        "date": {
+          "year": 2031,
+          "month": 1,
+          "day": 15
+        },
+        "time": {}
+      },
+      "civilEndTime": {
+        "date": {
+          "year": 2031,
+          "month": 1,
+          "day": 16
+        },
+        "time": {}
+      },
+      "activeZoneMinutes": {
+        "sumInFatBurnHeartZone": "12",
+        "sumInCardioHeartZone": "20",
+        "sumInPeakHeartZone": "4"
+      }
+    }
+  ]
+}

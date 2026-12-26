@@ -1,0 +1,3 @@
+# Alternative to launchd. Not installed by anything. Replace __REPO__ and __HOME__, then add by hand with: crontab -e
+# cron skips runs missed during sleep; the next nightly run picks the missed dates up.
+30 3,12 * * * cd "__REPO__" && umask 077 && .venv/bin/python -m ghsync.cli nightly >> "__HOME__/Library/Logs/ghsync-cron.log" 2>&1

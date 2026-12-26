@@ -1,0 +1,41 @@
+{
+  "rollupDataPoints": [
+    {
+      "civilStartTime": {
+        "date": {
+          "year": 2031,
+          "month": 1,
+          "day": 15
+        },
+        "time": {}
+      },
+      "civilEndTime": {
+        "date": {
+          "year": 2031,
+          "month": 1,
+          "day": 16
+        },
+        "time": {}
+      },
+      "nutritionLog": {
+        "energy": {
+          "kcalSum": 0
+        },
+        "totalCarbohydrate": {
+          "gramsSum": 0
+        },
+        "totalFat": {
+          "gramsSum": 0
+        },
+        "nutrients": [
+          {
+            "nutrient": "PROTEIN",
+            "quantity": {
+              "gramsSum": 0
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

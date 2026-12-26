@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Template. Nothing installs or enables it. See scheduler/README.md.
+  Replace __REPO__ and __HOME__ with absolute paths (launchd does not expand ~ or $HOME).
+  No secrets here: credentials are read from the login Keychain, settings from config.toml.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.ghsync.nightly</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__REPO__/.venv/bin/python</string>
+    <string>-m</string>
+    <string>ghsync.cli</string>
+    <string>nightly</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>__REPO__</string>
+  <!-- 03:30 local (outside the 02:00-03:00 clock change), then a catch-up run at 12:30. -->
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict>
+      <key>Hour</key>
+      <integer>3</integer>
+      <key>Minute</key>
+      <integer>30</integer>
+    </dict>
+    <dict>
+      <key>Hour</key>
+      <integer>12</integer>
+      <key>Minute</key>
+      <integer>30</integer>
+    </dict>
+  </array>
+  <key>RunAtLoad</key>
+  <false/>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <!-- 63 decimal = 077 octal: files are private to you. -->
+  <key>Umask</key>
+  <integer>63</integer>
+  <key>StandardOutPath</key>
+  <string>__HOME__/Library/Logs/ghsync-launchd.log</string>
+  <key>StandardErrorPath</key>
+  <string>__HOME__/Library/Logs/ghsync-launchd.log</string>
+</dict>
+</plist>

@@ -1,0 +1,95 @@
+{
+  "dataPoints": [
+    {
+      "dataPointName": "users/me/dataTypes/exercise/dataPoints/fake-exercise-2",
+      "exercise": {
+        "interval": {
+          "startTime": "2031-01-15T23:00:00Z",
+          "startUtcOffset": "-18000s",
+          "endTime": "2031-01-15T23:25:00Z",
+          "endUtcOffset": "-18000s",
+          "civilStartTime": {
+            "date": {
+              "year": 2031,
+              "month": 1,
+              "day": 15
+            },
+            "time": {
+              "hours": 18
+            }
+          },
+          "civilEndTime": {
+            "date": {
+              "year": 2031,
+              "month": 1,
+              "day": 15
+            },
+            "time": {
+              "hours": 18,
+              "minutes": 25
+            }
+          }
+        },
+        "exerciseType": "YOGA",
+        "exerciseMetadata": {
+          "hasGps": false
+        },
+        "metricsSummary": {
+          "caloriesKcal": 80
+        },
+        "displayName": "Fake Yoga",
+        "activeDuration": "1500s",
+        "createTime": "2031-01-15T23:28:00Z",
+        "updateTime": "2031-01-15T23:28:00Z"
+      }
+    },
+    {
+      "dataPointName": "users/me/dataTypes/exercise/dataPoints/fake-exercise-1",
+      "exercise": {
+        "interval": {
+          "startTime": "2031-01-15T12:15:00Z",
+          "startUtcOffset": "-18000s",
+          "endTime": "2031-01-15T12:51:00Z",
+          "endUtcOffset": "-18000s",
+          "civilStartTime": {
+            "date": {
+              "year": 2031,
+              "month": 1,
+              "day": 15
+            },
+            "time": {
+              "hours": 7,
+              "minutes": 15
+            }
+          },
+          "civilEndTime": {
+            "date": {
+              "year": 2031,
+              "month": 1,
+              "day": 15
+            },
+            "time": {
+              "hours": 7,
+              "minutes": 51
+            }
+          }
+        },
+        "exerciseType": "RUNNING",
+        "exerciseMetadata": {
+          "hasGps": true
+        },
+        "metricsSummary": {
+          "caloriesKcal": 320.4,
+          "distanceMillimeters": 5100000.5,
+          "steps": "5555",
+          "averageHeartRateBeatsPerMinute": "144",
+          "activeZoneMinutes": "40"
+        },
+        "displayName": "Fake Run",
+        "activeDuration": "1920s",
+        "createTime": "2031-01-15T12:54:00Z",
+        "updateTime": "2031-01-15T12:54:00Z"
+      }
+    }
+  ]
+}

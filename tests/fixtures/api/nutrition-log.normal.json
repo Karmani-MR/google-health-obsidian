@@ -1,0 +1,50 @@
+{
+  "rollupDataPoints": [
+    {
+      "civilStartTime": {
+        "date": {
+          "year": 2031,
+          "month": 1,
+          "day": 15
+        },
+        "time": {}
+      },
+      "civilEndTime": {
+        "date": {
+          "year": 2031,
+          "month": 1,
+          "day": 16
+        },
+        "time": {}
+      },
+      "nutritionLog": {
+        "energy": {
+          "kcalSum": 1999.5
+        },
+        "energyFromFat": {
+          "kcalSum": 594
+        },
+        "totalCarbohydrate": {
+          "gramsSum": 222.2
+        },
+        "totalFat": {
+          "gramsSum": 66
+        },
+        "nutrients": [
+          {
+            "nutrient": "PROTEIN",
+            "quantity": {
+              "gramsSum": 99.9
+            }
+          },
+          {
+            "nutrient": "SODIUM",
+            "quantity": {
+              "gramsSum": 1.5
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

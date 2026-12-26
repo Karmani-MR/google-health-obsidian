@@ -1,0 +1,51 @@
+{
+  "dataPoints": [
+    {
+      "dataPointName": "users/me/dataTypes/sleep/dataPoints/fake-sleep-6",
+      "sleep": {
+        "interval": {
+          "startTime": "2031-01-15T04:10:00Z",
+          "startUtcOffset": "-18000s",
+          "endTime": "2031-01-15T12:00:00Z",
+          "endUtcOffset": "-18000s",
+          "civilStartTime": {
+            "date": {
+              "year": 2031,
+              "month": 1,
+              "day": 14
+            },
+            "time": {
+              "hours": 23,
+              "minutes": 10
+            }
+          },
+          "civilEndTime": {
+            "date": {
+              "year": 2031,
+              "month": 1,
+              "day": 15
+            },
+            "time": {
+              "hours": 7
+            }
+          }
+        },
+        "type": "STAGES",
+        "metadata": {
+          "processed": false,
+          "nap": false,
+          "mainSleep": true
+        },
+        "summary": {
+          "minutesInSleepPeriod": "470",
+          "minutesAsleep": "470",
+          "minutesAwake": "0",
+          "minutesToFallAsleep": "0",
+          "minutesAfterWakeUp": "0"
+        },
+        "createTime": "2031-01-15T12:09:00Z",
+        "updateTime": "2031-01-15T12:09:00Z"
+      }
+    }
+  ]
+}

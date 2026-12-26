@@ -1,0 +1,25 @@
+{
+  "dataPoints": [
+    {
+      "dataPointName": "users/me/dataTypes/weight/dataPoints/fake-weight-1",
+      "weight": {
+        "sampleTime": {
+          "physicalTime": "2031-01-15T11:30:00Z",
+          "utcOffset": "-18000s",
+          "civilTime": {
+            "date": {
+              "year": 2031,
+              "month": 1,
+              "day": 15
+            },
+            "time": {
+              "hours": 6,
+              "minutes": 30
+            }
+          }
+        },
+        "weightGrams": 77000.5
+      }
+    }
+  ]
+}

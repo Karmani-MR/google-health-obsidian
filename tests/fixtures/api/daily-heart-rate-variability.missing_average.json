@@ -1,0 +1,14 @@
+{
+  "dataPoints": [
+    {
+      "dailyHeartRateVariability": {
+        "date": {
+          "year": 2031,
+          "month": 1,
+          "day": 15
+        },
+        "entropy": 2.5
+      }
+    }
+  ]
+}

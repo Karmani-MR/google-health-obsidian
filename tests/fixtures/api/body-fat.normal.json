@@ -1,0 +1,46 @@
+{
+  "dataPoints": [
+    {
+      "dataPointName": "users/me/dataTypes/body-fat/dataPoints/fake-body-fat-2",
+      "bodyFat": {
+        "sampleTime": {
+          "physicalTime": "2031-01-16T02:30:00Z",
+          "utcOffset": "-18000s",
+          "civilTime": {
+            "date": {
+              "year": 2031,
+              "month": 1,
+              "day": 15
+            },
+            "time": {
+              "hours": 21,
+              "minutes": 30
+            }
+          }
+        },
+        "percentage": 22.2
+      }
+    },
+    {
+      "dataPointName": "users/me/dataTypes/body-fat/dataPoints/fake-body-fat-1",
+      "bodyFat": {
+        "sampleTime": {
+          "physicalTime": "2031-01-15T11:30:00Z",
+          "utcOffset": "-18000s",
+          "civilTime": {
+            "date": {
+              "year": 2031,
+              "month": 1,
+              "day": 15
+            },
+            "time": {
+              "hours": 6,
+              "minutes": 30
+            }
+          }
+        },
+        "percentage": 21.5
+      }
+    }
+  ]
+}

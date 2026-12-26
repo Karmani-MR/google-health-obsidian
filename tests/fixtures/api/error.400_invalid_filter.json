@@ -1,0 +1,17 @@
+{
+  "error": {
+    "code": 400,
+    "message": "Invalid filter. (fake fixture)",
+    "status": "INVALID_ARGUMENT",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "INVALID_ARGUMENT",
+        "domain": "health.googleapis.com",
+        "metadata": {
+          "detailedReasons": "INVALID_DATA_POINT_FILTER_EXPRESSION_STRUCTURE"
+        }
+      }
+    ]
+  }
+}

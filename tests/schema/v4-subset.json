@@ -1,0 +1,2108 @@
+{
+ "_comment": "Trimmed copy of the Google Health API v4 discovery document. Descriptions removed; point unions limited to the data types ghsync uses.",
+ "source": "https://health.googleapis.com/$discovery/rest?version=v4",
+ "revision": "20261217",
+ "version": "v4",
+ "rootUrl": "https://health.googleapis.com/",
+ "servicePath": "",
+ "scopes": [
+  "https://www.googleapis.com/auth/cloud-platform",
+  "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly",
+  "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly",
+  "https://www.googleapis.com/auth/googlehealth.ecg.readonly",
+  "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.readonly",
+  "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.writeonly",
+  "https://www.googleapis.com/auth/googlehealth.irn.readonly",
+  "https://www.googleapis.com/auth/googlehealth.location.readonly",
+  "https://www.googleapis.com/auth/googlehealth.logged_symptoms.readonly",
+  "https://www.googleapis.com/auth/googlehealth.logged_symptoms.writeonly",
+  "https://www.googleapis.com/auth/googlehealth.mindfulness.readonly",
+  "https://www.googleapis.com/auth/googlehealth.mindfulness.writeonly",
+  "https://www.googleapis.com/auth/googlehealth.nutrition.writeonly",
+  "https://www.googleapis.com/auth/googlehealth.pregnancy.readonly",
+  "https://www.googleapis.com/auth/googlehealth.pregnancy.writeonly",
+  "https://www.googleapis.com/auth/googlehealth.profile.readonly",
+  "https://www.googleapis.com/auth/googlehealth.profile.writeonly",
+  "https://www.googleapis.com/auth/googlehealth.reproductive_health.readonly",
+  "https://www.googleapis.com/auth/googlehealth.reproductive_health.writeonly",
+  "https://www.googleapis.com/auth/googlehealth.settings.readonly",
+  "https://www.googleapis.com/auth/googlehealth.settings.writeonly",
+  "https://www.googleapis.com/auth/googlehealth.sexual_health.readonly",
+  "https://www.googleapis.com/auth/googlehealth.sexual_health.writeonly",
+  "https://www.googleapis.com/auth/googlehealth.sleep.readonly",
+  "https://www.googleapis.com/auth/googlehealth.sleep.writeonly"
+ ],
+ "methods": {
+  "getIdentity": {
+   "httpMethod": "GET",
+   "flatPath": "v4/users/{usersId}/identity",
+   "path": "v4/{+name}",
+   "response": {
+    "$ref": "Identity"
+   },
+   "parameterOrder": [
+    "name"
+   ],
+   "scopes": [
+    "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly",
+    "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly",
+    "https://www.googleapis.com/auth/googlehealth.ecg.readonly",
+    "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.readonly",
+    "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.writeonly",
+    "https://www.googleapis.com/auth/googlehealth.irn.readonly",
+    "https://www.googleapis.com/auth/googlehealth.location.readonly",
+    "https://www.googleapis.com/auth/googlehealth.logged_symptoms.readonly",
+    "https://www.googleapis.com/auth/googlehealth.logged_symptoms.writeonly",
+    "https://www.googleapis.com/auth/googlehealth.mindfulness.readonly",
+    "https://www.googleapis.com/auth/googlehealth.mindfulness.writeonly",
+    "https://www.googleapis.com/auth/googlehealth.nutrition.writeonly",
+    "https://www.googleapis.com/auth/googlehealth.pregnancy.readonly",
+    "https://www.googleapis.com/auth/googlehealth.pregnancy.writeonly",
+    "https://www.googleapis.com/auth/googlehealth.profile.readonly",
+    "https://www.googleapis.com/auth/googlehealth.profile.writeonly",
+    "https://www.googleapis.com/auth/googlehealth.reproductive_health.readonly",
+    "https://www.googleapis.com/auth/googlehealth.reproductive_health.writeonly",
+    "https://www.googleapis.com/auth/googlehealth.settings.readonly",
+    "https://www.googleapis.com/auth/googlehealth.settings.writeonly",
+    "https://www.googleapis.com/auth/googlehealth.sexual_health.readonly",
+    "https://www.googleapis.com/auth/googlehealth.sexual_health.writeonly",
+    "https://www.googleapis.com/auth/googlehealth.sleep.readonly",
+    "https://www.googleapis.com/auth/googlehealth.sleep.writeonly"
+   ],
+   "id": "health.users.getIdentity",
+   "parameters": {
+    "name": {
+     "pattern": "^users/[^/]+/identity$",
+     "location": "path",
+     "type": "string",
+     "required": true
+    }
+   }
+  },
+  "reconcile": {
+   "response": {
+    "$ref": "ReconcileDataPointsResponse"
+   },
+   "id": "health.users.dataTypes.dataPoints.reconcile",
+   "httpMethod": "GET",
+   "scopes": [
+    "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly",
+    "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly",
+    "https://www.googleapis.com/auth/googlehealth.ecg.readonly",
+    "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.readonly",
+    "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.writeonly",
+    "https://www.googleapis.com/auth/googlehealth.irn.readonly",
+    "https://www.googleapis.com/auth/googlehealth.location.readonly",
+    "https://www.googleapis.com/auth/googlehealth.logged_symptoms.readonly",
+    "https://www.googleapis.com/auth/googlehealth.logged_symptoms.writeonly",
+    "https://www.googleapis.com/auth/googlehealth.mindfulness.readonly",
+    "https://www.googleapis.com/auth/googlehealth.mindfulness.writeonly",
+    "https://www.googleapis.com/auth/googlehealth.nutrition.writeonly",
+    "https://www.googleapis.com/auth/googlehealth.pregnancy.readonly",
+    "https://www.googleapis.com/auth/googlehealth.pregnancy.writeonly",
+    "https://www.googleapis.com/auth/googlehealth.reproductive_health.readonly",
+    "https://www.googleapis.com/auth/googlehealth.reproductive_health.writeonly",
+    "https://www.googleapis.com/auth/googlehealth.sexual_health.readonly",
+    "https://www.googleapis.com/auth/googlehealth.sexual_health.writeonly",
+    "https://www.googleapis.com/auth/googlehealth.sleep.readonly",
+    "https://www.googleapis.com/auth/googlehealth.sleep.writeonly"
+   ],
+   "path": "v4/{+parent}/dataPoints:reconcile",
+   "parameters": {
+    "dataSourceFamily": {
+     "location": "query",
+     "type": "string"
+    },
+    "pageSize": {
+     "format": "int32",
+     "type": "integer",
+     "location": "query"
+    },
+    "parent": {
+     "pattern": "^users/[^/]+/dataTypes/[^/]+$",
+     "location": "path",
+     "required": true,
+     "type": "string"
+    },
+    "filter": {
+     "type": "string",
+     "location": "query"
+    },
+    "pageToken": {
+     "location": "query",
+     "type": "string"
+    }
+   },
+   "parameterOrder": [
+    "parent"
+   ],
+   "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints:reconcile"
+  },
+  "dailyRollUp": {
+   "response": {
+    "$ref": "DailyRollUpDataPointsResponse"
+   },
+   "httpMethod": "POST",
+   "path": "v4/{+parent}/dataPoints:dailyRollUp",
+   "id": "health.users.dataTypes.dataPoints.dailyRollUp",
+   "scopes": [
+    "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly",
+    "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.writeonly",
+    "https://www.googleapis.com/auth/googlehealth.ecg.readonly",
+    "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.readonly",
+    "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.writeonly",
+    "https://www.googleapis.com/auth/googlehealth.irn.readonly",
+    "https://www.googleapis.com/auth/googlehealth.location.readonly",
+    "https://www.googleapis.com/auth/googlehealth.logged_symptoms.readonly",
+    "https://www.googleapis.com/auth/googlehealth.logged_symptoms.writeonly",
+    "https://www.googleapis.com/auth/googlehealth.mindfulness.readonly",
+    "https://www.googleapis.com/auth/googlehealth.mindfulness.writeonly",
+    "https://www.googleapis.com/auth/googlehealth.nutrition.writeonly",
+    "https://www.googleapis.com/auth/googlehealth.pregnancy.readonly",
+    "https://www.googleapis.com/auth/googlehealth.pregnancy.writeonly",
+    "https://www.googleapis.com/auth/googlehealth.reproductive_health.readonly",
+    "https://www.googleapis.com/auth/googlehealth.reproductive_health.writeonly",
+    "https://www.googleapis.com/auth/googlehealth.sexual_health.readonly",
+    "https://www.googleapis.com/auth/googlehealth.sexual_health.writeonly",
+    "https://www.googleapis.com/auth/googlehealth.sleep.readonly",
+    "https://www.googleapis.com/auth/googlehealth.sleep.writeonly"
+   ],
+   "request": {
+    "$ref": "DailyRollUpDataPointsRequest"
+   },
+   "parameters": {
+    "parent": {
+     "location": "path",
+     "type": "string",
+     "pattern": "^users/[^/]+/dataTypes/[^/]+$",
+     "required": true
+    }
+   },
+   "flatPath": "v4/users/{usersId}/dataTypes/{dataTypesId}/dataPoints:dailyRollUp",
+   "parameterOrder": [
+    "parent"
+   ]
+  }
+ },
+ "schemas": {
+  "ActiveEnergyBurned": {
+   "id": "ActiveEnergyBurned",
+   "type": "object",
+   "properties": {
+    "interval": {
+     "$ref": "ObservationTimeInterval"
+    },
+    "kcal": {
+     "type": "number",
+     "format": "double"
+    }
+   }
+  },
+  "ActiveEnergyBurnedRollupValue": {
+   "id": "ActiveEnergyBurnedRollupValue",
+   "properties": {
+    "kcalSum": {
+     "type": "number",
+     "readOnly": true,
+     "format": "double"
+    }
+   },
+   "type": "object"
+  },
+  "ActiveMinutes": {
+   "id": "ActiveMinutes",
+   "type": "object",
+   "properties": {
+    "activeMinutesByActivityLevel": {
+     "type": "array",
+     "items": {
+      "$ref": "ActiveMinutesByActivityLevel"
+     }
+    },
+    "interval": {
+     "$ref": "ObservationTimeInterval"
+    }
+   }
+  },
+  "ActiveMinutesByActivityLevel": {
+   "id": "ActiveMinutesByActivityLevel",
+   "properties": {
+    "activeMinutes": {
+     "format": "int64",
+     "type": "string"
+    },
+    "activityLevel": {
+     "enum": [
+      "ACTIVITY_LEVEL_UNSPECIFIED",
+      "LIGHT",
+      "MODERATE",
+      "VIGOROUS"
+     ],
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "ActiveMinutesRollupByActivityLevel": {
+   "id": "ActiveMinutesRollupByActivityLevel",
+   "type": "object",
+   "properties": {
+    "activityLevel": {
+     "enum": [
+      "ACTIVITY_LEVEL_UNSPECIFIED",
+      "LIGHT",
+      "MODERATE",
+      "VIGOROUS"
+     ],
+     "type": "string"
+    },
+    "activeMinutesSum": {
+     "format": "int64",
+     "type": "string"
+    }
+   }
+  },
+  "ActiveMinutesRollupValue": {
+   "id": "ActiveMinutesRollupValue",
+   "properties": {
+    "activeMinutesRollupByActivityLevel": {
+     "items": {
+      "$ref": "ActiveMinutesRollupByActivityLevel"
+     },
+     "type": "array"
+    }
+   },
+   "type": "object"
+  },
+  "ActiveZoneMinutes": {
+   "properties": {
+    "interval": {
+     "$ref": "ObservationTimeInterval"
+    },
+    "heartRateZone": {
+     "enum": [
+      "HEART_RATE_ZONE_UNSPECIFIED",
+      "FAT_BURN",
+      "CARDIO",
+      "PEAK"
+     ],
+     "type": "string"
+    },
+    "activeZoneMinutes": {
+     "format": "int64",
+     "type": "string"
+    }
+   },
+   "id": "ActiveZoneMinutes",
+   "type": "object"
+  },
+  "ActiveZoneMinutesRollupValue": {
+   "type": "object",
+   "properties": {
+    "sumInPeakHeartZone": {
+     "format": "int64",
+     "type": "string"
+    },
+    "sumInFatBurnHeartZone": {
+     "type": "string",
+     "format": "int64"
+    },
+    "sumInCardioHeartZone": {
+     "type": "string",
+     "format": "int64"
+    }
+   },
+   "id": "ActiveZoneMinutesRollupValue"
+  },
+  "BodyFat": {
+   "id": "BodyFat",
+   "properties": {
+    "sampleTime": {
+     "$ref": "ObservationSampleTime"
+    },
+    "percentage": {
+     "format": "double",
+     "type": "number"
+    }
+   },
+   "type": "object"
+  },
+  "BodyFatRollupValue": {
+   "type": "object",
+   "id": "BodyFatRollupValue",
+   "properties": {
+    "bodyFatPercentageAvg": {
+     "type": "number",
+     "format": "double"
+    }
+   }
+  },
+  "CivilDateTime": {
+   "properties": {
+    "date": {
+     "$ref": "Date"
+    },
+    "time": {
+     "$ref": "TimeOfDay"
+    }
+   },
+   "id": "CivilDateTime",
+   "type": "object"
+  },
+  "CivilTimeInterval": {
+   "type": "object",
+   "properties": {
+    "end": {
+     "$ref": "CivilDateTime"
+    },
+    "start": {
+     "$ref": "CivilDateTime"
+    }
+   },
+   "id": "CivilTimeInterval"
+  },
+  "DailyHeartRateVariability": {
+   "id": "DailyHeartRateVariability",
+   "properties": {
+    "deepSleepRootMeanSquareOfSuccessiveDifferencesMilliseconds": {
+     "format": "double",
+     "type": "number"
+    },
+    "date": {
+     "$ref": "Date"
+    },
+    "nonRemHeartRateBeatsPerMinute": {
+     "format": "int64",
+     "type": "string"
+    },
+    "averageHeartRateVariabilityMilliseconds": {
+     "type": "number",
+     "format": "double"
+    },
+    "entropy": {
+     "type": "number",
+     "format": "double"
+    }
+   },
+   "type": "object"
+  },
+  "DailyOxygenSaturation": {
+   "type": "object",
+   "properties": {
+    "averagePercentage": {
+     "format": "double",
+     "type": "number"
+    },
+    "date": {
+     "$ref": "Date"
+    },
+    "standardDeviationPercentage": {
+     "format": "double",
+     "type": "number"
+    },
+    "upperBoundPercentage": {
+     "format": "double",
+     "type": "number"
+    },
+    "lowerBoundPercentage": {
+     "format": "double",
+     "type": "number"
+    }
+   },
+   "id": "DailyOxygenSaturation"
+  },
+  "DailyRespiratoryRate": {
+   "id": "DailyRespiratoryRate",
+   "properties": {
+    "date": {
+     "$ref": "Date"
+    },
+    "breathsPerMinute": {
+     "type": "number",
+     "format": "double"
+    }
+   },
+   "type": "object"
+  },
+  "DailyRestingHeartRate": {
+   "id": "DailyRestingHeartRate",
+   "type": "object",
+   "properties": {
+    "date": {
+     "$ref": "Date"
+    },
+    "dailyRestingHeartRateMetadata": {
+     "$ref": "DailyRestingHeartRateMetadata"
+    },
+    "beatsPerMinute": {
+     "type": "string",
+     "format": "int64"
+    }
+   }
+  },
+  "DailyRestingHeartRateMetadata": {
+   "properties": {
+    "calculationMethod": {
+     "type": "string",
+     "enum": [
+      "CALCULATION_METHOD_UNSPECIFIED",
+      "WITH_SLEEP",
+      "ONLY_WITH_AWAKE_DATA"
+     ]
+    }
+   },
+   "id": "DailyRestingHeartRateMetadata",
+   "type": "object"
+  },
+  "DailyRollUpDataPointsRequest": {
+   "type": "object",
+   "id": "DailyRollUpDataPointsRequest",
+   "properties": {
+    "pageSize": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "pageToken": {
+     "type": "string"
+    },
+    "dataSourceFamily": {
+     "type": "string"
+    },
+    "range": {
+     "$ref": "CivilTimeInterval"
+    },
+    "windowSizeDays": {
+     "format": "int32",
+     "type": "integer"
+    }
+   }
+  },
+  "DailyRollUpDataPointsResponse": {
+   "id": "DailyRollUpDataPointsResponse",
+   "type": "object",
+   "properties": {
+    "nextPageToken": {
+     "type": "string"
+    },
+    "rollupDataPoints": {
+     "type": "array",
+     "items": {
+      "$ref": "DailyRollupDataPoint"
+     }
+    }
+   }
+  },
+  "DailyRollupDataPoint": {
+   "type": "object",
+   "properties": {
+    "activeEnergyBurned": {
+     "$ref": "ActiveEnergyBurnedRollupValue"
+    },
+    "civilStartTime": {
+     "$ref": "CivilDateTime"
+    },
+    "civilEndTime": {
+     "$ref": "CivilDateTime"
+    },
+    "floors": {
+     "$ref": "FloorsRollupValue"
+    },
+    "weight": {
+     "$ref": "WeightRollupValue"
+    },
+    "steps": {
+     "$ref": "StepsRollupValue"
+    },
+    "totalCalories": {
+     "$ref": "TotalCaloriesRollupValue"
+    },
+    "hydrationLog": {
+     "$ref": "HydrationLogRollupValue"
+    },
+    "nutritionLog": {
+     "$ref": "NutritionLogRollupValue"
+    },
+    "activeMinutes": {
+     "$ref": "ActiveMinutesRollupValue"
+    },
+    "distance": {
+     "$ref": "DistanceRollupValue"
+    },
+    "activeZoneMinutes": {
+     "$ref": "ActiveZoneMinutesRollupValue"
+    },
+    "bodyFat": {
+     "$ref": "BodyFatRollupValue"
+    }
+   },
+   "id": "DailyRollupDataPoint"
+  },
+  "DailyVO2Max": {
+   "id": "DailyVO2Max",
+   "type": "object",
+   "properties": {
+    "estimated": {
+     "type": "boolean"
+    },
+    "date": {
+     "$ref": "Date"
+    },
+    "vo2Max": {
+     "type": "number",
+     "format": "double"
+    },
+    "cardioFitnessLevel": {
+     "type": "string",
+     "enum": [
+      "CARDIO_FITNESS_LEVEL_UNSPECIFIED",
+      "POOR",
+      "FAIR",
+      "AVERAGE",
+      "GOOD",
+      "VERY_GOOD",
+      "EXCELLENT"
+     ]
+    },
+    "vo2MaxCovariance": {
+     "format": "double",
+     "type": "number"
+    }
+   }
+  },
+  "Date": {
+   "properties": {
+    "month": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "year": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "day": {
+     "type": "integer",
+     "format": "int32"
+    }
+   },
+   "id": "Date",
+   "type": "object"
+  },
+  "Distance": {
+   "properties": {
+    "millimeters": {
+     "type": "string",
+     "format": "int64"
+    },
+    "interval": {
+     "$ref": "ObservationTimeInterval"
+    }
+   },
+   "id": "Distance",
+   "type": "object"
+  },
+  "DistanceRollupValue": {
+   "id": "DistanceRollupValue",
+   "type": "object",
+   "properties": {
+    "millimetersSum": {
+     "format": "int64",
+     "type": "string"
+    }
+   }
+  },
+  "EnergyQuantity": {
+   "type": "object",
+   "id": "EnergyQuantity",
+   "properties": {
+    "userProvidedUnit": {
+     "type": "string",
+     "enum": [
+      "ENERGY_UNIT_UNSPECIFIED",
+      "JOULE",
+      "KILOJOULE",
+      "KILOCALORIE",
+      "SMALL_CALORIE",
+      "CALORIE"
+     ]
+    },
+    "kcal": {
+     "format": "double",
+     "type": "number"
+    }
+   }
+  },
+  "EnergyQuantityRollup": {
+   "properties": {
+    "userProvidedUnitLast": {
+     "enum": [
+      "ENERGY_UNIT_UNSPECIFIED",
+      "JOULE",
+      "KILOJOULE",
+      "KILOCALORIE",
+      "SMALL_CALORIE",
+      "CALORIE"
+     ],
+     "type": "string"
+    },
+    "kcalSum": {
+     "type": "number",
+     "format": "double"
+    }
+   },
+   "id": "EnergyQuantityRollup",
+   "type": "object"
+  },
+  "Exercise": {
+   "type": "object",
+   "id": "Exercise",
+   "properties": {
+    "updateTime": {
+     "readOnly": true,
+     "format": "google-datetime",
+     "type": "string"
+    },
+    "displayName": {
+     "type": "string"
+    },
+    "splits": {
+     "items": {
+      "$ref": "SplitSummary"
+     },
+     "type": "array"
+    },
+    "exerciseType": {
+     "enum": [
+      "EXERCISE_TYPE_UNSPECIFIED",
+      "ACTIVITY",
+      "AEROBATICS",
+      "AEROBIC_WORKOUT",
+      "AFROBEATS",
+      "AIKIDO",
+      "AQUATHLON",
+      "AQUA_CYCLING",
+      "ARCHERY",
+      "ASSAULT_BIKE",
+      "ATV_RIDING",
+      "AXE_THROWING",
+      "BABY_CARRYING",
+      "BACHATA",
+      "BACKCOUNTRY_SKIING",
+      "BACKPACKING",
+      "BADMINTON",
+      "BALLET",
+      "BALLROOM_DANCE",
+      "BARRE3",
+      "BARRE_CLASS",
+      "BARRYS",
+      "BASEBALL",
+      "BASKETBALL",
+      "BATTLE_ROPES",
+      "BELLY_DANCE",
+      "BHANGRA",
+      "BIATHLON",
+      "BIKEPACKING",
+      "BIKING",
+      "BILLIARDS",
+      "BLIND_FOOTBALL",
+      "BMX",
+      "BOBSLEIGH",
+      "BOCCE_BALL",
+      "BODYBOARDING",
+      "BODY_FIT_TRAINING",
+      "BODY_WEIGHT",
+      "BOLLYWOOD_DANCE",
+      "BOLLYX",
+      "BOOTCAMP",
+      "BOULDERING",
+      "BOULES",
+      "BOWLING",
+      "BOXING",
+      "BREAKDANCING",
+      "CALISTHENICS",
+      "CAMOGIE",
+      "CANICROSS",
+      "CANOEING",
+      "CANOE_POLO",
+      "CANYONING",
+      "CAPOEIRA",
+      "CARDIO_KICKBOXING",
+      "CARDIO_SCULPT",
+      "CARDIO_WORKOUT",
+      "CARPENTRY",
+      "CATCH_WRESTLING",
+      "CAVING",
+      "CHEERLEADING",
+      "CHILDCARE",
+      "CIRCUIT_TRAINING",
+      "CLEANING",
+      "CLIMBING",
+      "CLOGGING",
+      "CLUB_PILATES",
+      "COLD_PLUNGE",
+      "CONTEMPORARY_DANCE",
+      "CONTRAST_THERAPY",
+      "COOKING",
+      "COREPOWER_YOGA",
+      "CORE_TRAINING",
+      "CORNHOLE",
+      "COUNTRY_TWO_STEP",
+      "CRICKET",
+      "CROQUET",
+      "CROSS_COUNTRY_SKI",
+      "CROSS_TRAINING",
+      "CROSSFIT",
+      "CURLING",
+      "CYCLOCROSS",
+      "DANCEHALL_DANCE",
+      "DANCE_CARDIO",
+      "DANCING",
+      "DARTS",
+      "DEEP_WATER_SOLOING",
+      "DISC_GOLF",
+      "DIVING",
+      "DODGEBALL",
+      "DOG_WALKING",
+      "DOWNHILL_SKI",
+      "DRAGON_BOATING",
+      "DRIVING",
+      "DRIVING_RANGE",
+      "DRY_TOOLING",
+      "DUATHLON",
+      "ELECTRIC_BIKE",
+      "ELECTRIC_SCOOTER",
+      "ELLIPTICAL",
+      "EQUESTRIAN_SPORTS",
+      "ESPORTS",
+      "EXERCISE_CLASS",
+      "F45_TRAINING",
+      "FENCING",
+      "FIELD_HOCKEY",
+      "FIGURE_SKATING",
+      "FISHING",
+      "FITNESS_GAMING",
+      "FLAG_FOOTBALL",
+      "FLAMENCO",
+      "FLOORBALL",
+      "FOAM_ROLLING",
+      "FOILING",
+      "FOOTBALL_AMERICAN",
+      "FOOTBALL_AUSTRALIAN",
+      "FREEDIVING",
+      "FREE_WEIGHTS",
+      "FRISBEE_PLAYING_GENERAL",
+      "FRONTENIS",
+      "FUNCTIONAL_STRENGTH_TRAINING",
+      "FUTSAL",
+      "GAELIC_FOOTBALL",
+      "GARDENING",
+      "GOALBALL",
+      "GOLF",
+      "GO_KARTING",
+      "GRAVEL_BIKING",
+      "GROCERY_SHOPPING",
+      "GYMNASTICS",
+      "HANDBALL",
+      "HAND_CYCLING",
+      "HEELS_DANCE",
+      "HEMA",
+      "HIIT",
+      "HIKING",
+      "HIP_HOP",
+      "HOCKEY",
+      "HOEING",
+      "HOME_IMPROVEMENT",
+      "HORSEBACK_RIDING",
+      "HORSESHOES",
+      "HOUSEHOLD_CHORES",
+      "HOUSE_DANCE",
+      "HOUSE_MOVING",
+      "HUNTING",
+      "HURLING",
+      "HYROX",
+      "ICE_CLIMBING",
+      "ICE_SKATING",
+      "INCLINE_RUN",
+      "INCLINE_WALK",
+      "INDOOR_CLIMBING",
+      "INTERVAL_WORKOUT",
+      "ISOMETRIC_TRAINING",
+      "JAZZ_DANCE",
+      "JET_SKIING",
+      "JIU_JITSU",
+      "JUDO",
+      "JUMPING_ROPE",
+      "KABADDI",
+      "KARATE",
+      "KAYAKING",
+      "KENDO",
+      "KICKBOXING",
+      "KITESURFING",
+      "KIZOMBA",
+      "KNEEBOARDING",
+      "KRAV_MAGA",
+      "KRUMPING",
+      "KUNG_FU",
+      "KYUDO",
+      "LACROSSE",
+      "LATIN_BALLROOM",
+      "LAUNDRY",
+      "LAWN_BOWLING",
+      "LES_MILLS_BODY_COMBAT",
+      "LES_MILLS_THE_TRIP",
+      "LETHWEI",
+      "LINE_DANCING",
+      "LUGE",
+      "LYRICAL_DANCE",
+      "MARTIAL_ARTS",
+      "MAT_PILATES",
+      "MEDITATE",
+      "MERENGUE",
+      "MIXED_MARTIAL_ARTS",
+      "MOBILITY_TRAINING",
+      "MODERN_DANCE",
+      "MOTOCROSS",
+      "MOTORCYCLE",
+      "MOUNTAINEERING",
+      "MOUNTAIN_BIKE",
+      "MOWING_LAWN",
+      "MUAY_THAI",
+      "MULTISPORT",
+      "MUSICAL_PERFORMANCE",
+      "MUSICAL_THEATRE_DANCE",
+      "NETBALL",
+      "NORDIC_WALKING",
+      "OBSTACLE_COURSE_RACING",
+      "OLYMPIC_WEIGHTLIFTING",
+      "ONE_REBEL",
+      "ORANGETHEORY",
+      "ORIENTEERING",
+      "OTHER",
+      "OUTDOOR_BIKE",
+      "OUTDOOR_WORKOUT",
+      "OUTRIGGER_CANOEING",
+      "PADDLEBOARDING",
+      "PADEL",
+      "PAINTING",
+      "PARAGLIDING",
+      "PARA_ICE_HOCKEY",
+      "PARKOUR",
+      "PETANQUE",
+      "PHYSICAL_THERAPY",
+      "PICKELBALL",
+      "PILATES",
+      "PILATES_REFORMER",
+      "PLATFORM_TENNIS",
+      "PLYOMETRICS",
+      "POLE_FITNESS",
+      "POLO",
+      "POPPING_AND_LOCKING",
+      "POWERLIFTING",
+      "POWER_WALKING",
+      "PRANAYAMA",
+      "PURE_BARRE",
+      "PVOLVE",
+      "RACE_CAR_DRIVING",
+      "RACE_WALKING",
+      "RACING_WHEELCHAIR",
+      "RACKETLON",
+      "RACKET_SPORTS",
+      "RACQUETBALL",
+      "RESISTANCE_BANDS",
+      "ROCK_CLIMBING",
+      "ROLLERBLADING",
+      "ROLLER_SKATING",
+      "ROLLER_SKIING",
+      "ROWING",
+      "ROWING_MACHINE",
+      "ROW_HOUSE",
+      "RUCKING",
+      "RUGBY",
+      "RUMBLE_BOXING",
+      "RUNNING",
+      "SAILING",
+      "SALSA",
+      "SAMBO",
+      "SANDBAG_TRAINING",
+      "SAUNA",
+      "SAVATE",
+      "SCOOTERING",
+      "SCUBA_DIVING",
+      "SEPAK_TAKRAW",
+      "SHOOTING",
+      "SHOVELING",
+      "SHOWERING",
+      "SHUFFLE_DANCE",
+      "SKATEBOARDING",
+      "SKATING",
+      "SKELETON",
+      "SKIING",
+      "SKIJORING",
+      "SKIMBOARDING",
+      "SKI_ERG",
+      "SKYDIVING",
+      "SKYRUNNING",
+      "SLACKLINING",
+      "SLEDDING",
+      "SLED_PUSH",
+      "SNORKELING",
+      "SNOWBOARDING",
+      "SNOWMOBILING",
+      "SNOWSHOEING",
+      "SNOW_SPORT",
+      "SOCCER",
+      "SOFTBALL",
+      "SOLIDCORE",
+      "SOMATIC_MOVEMENT",
+      "SOULCYCLE",
+      "SPEARFISHING",
+      "SPEED_SKATING",
+      "SPIKEBALL",
+      "SPINNING",
+      "SPLITBOARDING",
+      "SPORT",
+      "SQUASH",
+      "STAIRCLIMBER",
+      "STATIONARY_BIKE",
+      "STEAM_ROOM",
+      "STEP_AEROBICS",
+      "STEP_TRAINING",
+      "STRENGTH_TRAINING",
+      "STRETCHING",
+      "STROLLER_FITNESS",
+      "STROLLER_RUN",
+      "STROLLER_WALK",
+      "SUMO_WRESTLING",
+      "SURFING",
+      "SURFSKI",
+      "SWIMMING",
+      "SWIMMING_OPEN_WATER",
+      "SWIMMING_POOL",
+      "SWIM_RUN",
+      "SWING_DANCE",
+      "SYNCHRONIZED_SWIMMING",
+      "TABATA_WORKOUT",
+      "TABLE_TENNIS",
+      "TAEKWONDO",
+      "TAI_CHI",
+      "TANGO",
+      "TAP_DANCE",
+      "TCHOUKBALL",
+      "TECHNICAL_DIVING",
+      "TENNIS",
+      "TITLE_BOXING_CLUB",
+      "TRACK_AND_FIELD",
+      "TRACK_CYCLING",
+      "TRACK_RUN",
+      "TRAIL_RUN",
+      "TRAIN_TRAVEL",
+      "TRAMPOLINE",
+      "TREADMILL",
+      "TREADMILL_WALK",
+      "TRIATHLON",
+      "TRX",
+      "ULTIMATE_FRISBEE",
+      "ULTRA_RUNNING",
+      "UNICYCLING",
+      "VIA_FERRATA",
+      "VOGUING",
+      "VOLLEYBALL",
+      "VOLLEYBALL_BEACH",
+      "VR_FITNESS",
+      "WAKEBOARDING",
+      "WAKESURFING",
+      "WALKING",
+      "WALK_WITH_WEIGHTS",
+      "WATER_AEROBICS",
+      "WATER_JOGGING",
+      "WATER_POLO",
+      "WATER_SKIING",
+      "WATER_SPORT",
+      "WATER_TUBING",
+      "WATER_VOLLEYBALL",
+      "WEEDING",
+      "WEIGHTLIFTING",
+      "WEIGHT_MACHINES",
+      "WEIGHTS",
+      "WHEELCHAIR",
+      "WHEELCHAIR_BASKETBALL",
+      "WHEELCHAIR_RACKET_SPORTS",
+      "WHEELCHAIR_RUGBY",
+      "WHEELCHAIR_TENNIS",
+      "WHITEWATER_RAFTING",
+      "WINDSURFING",
+      "WING_CHUN",
+      "WORKOUT",
+      "WRESTLING",
+      "Y7_STUDIO",
+      "YARD_WORK",
+      "YOGA",
+      "YOGA_ACRO",
+      "YOGA_AERIAL",
+      "YOGA_ASHTANGA",
+      "YOGA_BIKRAM",
+      "YOGA_HATHA",
+      "YOGA_KUNDALINI",
+      "YOGA_POWER",
+      "YOGA_RESTORATIVE",
+      "YOGA_VINYASA",
+      "YOGA_YIN",
+      "ZUMBA"
+     ],
+     "type": "string"
+    },
+    "exerciseMetadata": {
+     "$ref": "ExerciseMetadata"
+    },
+    "metricsSummary": {
+     "$ref": "MetricsSummary"
+    },
+    "activeDuration": {
+     "type": "string",
+     "format": "google-duration"
+    },
+    "createTime": {
+     "readOnly": true,
+     "type": "string",
+     "format": "google-datetime"
+    },
+    "notes": {
+     "type": "string"
+    },
+    "splitSummaries": {
+     "type": "array",
+     "items": {
+      "$ref": "SplitSummary"
+     }
+    },
+    "exerciseEvents": {
+     "items": {
+      "$ref": "ExerciseEvent"
+     },
+     "type": "array"
+    },
+    "interval": {
+     "$ref": "SessionTimeInterval"
+    }
+   }
+  },
+  "ExerciseEvent": {
+   "id": "ExerciseEvent",
+   "properties": {
+    "eventTime": {
+     "format": "google-datetime",
+     "type": "string"
+    },
+    "exerciseEventType": {
+     "type": "string",
+     "enum": [
+      "EXERCISE_EVENT_TYPE_UNSPECIFIED",
+      "START",
+      "STOP",
+      "PAUSE",
+      "RESUME",
+      "AUTO_PAUSE",
+      "AUTO_RESUME"
+     ]
+    },
+    "eventUtcOffset": {
+     "type": "string",
+     "format": "google-duration"
+    }
+   },
+   "type": "object"
+  },
+  "ExerciseMetadata": {
+   "type": "object",
+   "id": "ExerciseMetadata",
+   "properties": {
+    "poolLengthMillimeters": {
+     "type": "string",
+     "format": "int64"
+    },
+    "hasGps": {
+     "type": "boolean"
+    }
+   }
+  },
+  "Floors": {
+   "properties": {
+    "interval": {
+     "$ref": "ObservationTimeInterval"
+    },
+    "count": {
+     "format": "int64",
+     "type": "string"
+    }
+   },
+   "type": "object",
+   "id": "Floors"
+  },
+  "FloorsRollupValue": {
+   "properties": {
+    "countSum": {
+     "type": "string",
+     "format": "int64"
+    }
+   },
+   "type": "object",
+   "id": "FloorsRollupValue"
+  },
+  "HydrationLog": {
+   "id": "HydrationLog",
+   "properties": {
+    "amountConsumed": {
+     "$ref": "VolumeQuantity"
+    },
+    "interval": {
+     "$ref": "SessionTimeInterval"
+    }
+   },
+   "type": "object"
+  },
+  "HydrationLogRollupValue": {
+   "id": "HydrationLogRollupValue",
+   "properties": {
+    "amountConsumed": {
+     "$ref": "VolumeQuantityRollup"
+    }
+   },
+   "type": "object"
+  },
+  "Identity": {
+   "type": "object",
+   "properties": {
+    "healthUserId": {
+     "type": "string",
+     "readOnly": true
+    },
+    "legacyUserId": {
+     "readOnly": true,
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    }
+   },
+   "id": "Identity"
+  },
+  "MetricsSummary": {
+   "type": "object",
+   "properties": {
+    "heartRateZoneDurations": {
+     "$ref": "TimeInHeartRateZones"
+    },
+    "activeZoneMinutes": {
+     "format": "int64",
+     "type": "string"
+    },
+    "totalSwimLengths": {
+     "format": "double",
+     "type": "number"
+    },
+    "runVo2Max": {
+     "format": "double",
+     "type": "number"
+    },
+    "averagePaceSecondsPerMeter": {
+     "type": "number",
+     "format": "double"
+    },
+    "elevationGainMillimeters": {
+     "format": "double",
+     "type": "number"
+    },
+    "distanceMillimeters": {
+     "type": "number",
+     "format": "double"
+    },
+    "averageHeartRateBeatsPerMinute": {
+     "format": "int64",
+     "type": "string"
+    },
+    "averageSpeedMillimetersPerSecond": {
+     "format": "double",
+     "type": "number"
+    },
+    "caloriesKcal": {
+     "format": "double",
+     "type": "number"
+    },
+    "steps": {
+     "type": "string",
+     "format": "int64"
+    },
+    "mobilityMetrics": {
+     "$ref": "MobilityMetrics"
+    }
+   },
+   "id": "MetricsSummary"
+  },
+  "MobilityMetrics": {
+   "type": "object",
+   "properties": {
+    "avgCadenceStepsPerMinute": {
+     "type": "number",
+     "format": "double"
+    },
+    "avgVerticalOscillationMillimeters": {
+     "type": "string",
+     "format": "int64"
+    },
+    "avgStrideLengthMillimeters": {
+     "format": "int64",
+     "type": "string"
+    },
+    "avgVerticalRatio": {
+     "type": "number",
+     "format": "double"
+    },
+    "avgGroundContactTimeDuration": {
+     "format": "google-duration",
+     "type": "string"
+    }
+   },
+   "id": "MobilityMetrics"
+  },
+  "NutrientQuantity": {
+   "properties": {
+    "quantity": {
+     "$ref": "WeightQuantity"
+    },
+    "nutrient": {
+     "type": "string",
+     "enum": [
+      "NUTRIENT_UNSPECIFIED",
+      "BIOTIN",
+      "CAFFEINE",
+      "CALCIUM",
+      "CHLORIDE",
+      "CARBOHYDRATES",
+      "CHOLESTEROL",
+      "CHROMIUM",
+      "COPPER",
+      "DIETARY_FIBER",
+      "FOLIC_ACID",
+      "IODINE",
+      "IRON",
+      "MAGNESIUM",
+      "MANGANESE",
+      "MOLYBDENUM",
+      "MONOUNSATURATED_FAT",
+      "NIACIN",
+      "PANTOTHENIC_ACID",
+      "PHOSPHORUS",
+      "POLYUNSATURATED_FAT",
+      "POTASSIUM",
+      "PROTEIN",
+      "RIBOFLAVIN",
+      "SATURATED_FAT",
+      "SELENIUM",
+      "SODIUM",
+      "SUGAR",
+      "THIAMIN",
+      "TRANS_FAT",
+      "UNSATURATED_FAT",
+      "VITAMIN_A",
+      "VITAMIN_B12",
+      "VITAMIN_B6",
+      "VITAMIN_C",
+      "VITAMIN_D",
+      "VITAMIN_E",
+      "VITAMIN_K",
+      "ZINC",
+      "FOLATE"
+     ]
+    }
+   },
+   "type": "object",
+   "id": "NutrientQuantity"
+  },
+  "NutrientQuantityRollup": {
+   "type": "object",
+   "id": "NutrientQuantityRollup",
+   "properties": {
+    "nutrient": {
+     "enum": [
+      "NUTRIENT_UNSPECIFIED",
+      "BIOTIN",
+      "CAFFEINE",
+      "CALCIUM",
+      "CHLORIDE",
+      "CARBOHYDRATES",
+      "CHOLESTEROL",
+      "CHROMIUM",
+      "COPPER",
+      "DIETARY_FIBER",
+      "FOLIC_ACID",
+      "IODINE",
+      "IRON",
+      "MAGNESIUM",
+      "MANGANESE",
+      "MOLYBDENUM",
+      "MONOUNSATURATED_FAT",
+      "NIACIN",
+      "PANTOTHENIC_ACID",
+      "PHOSPHORUS",
+      "POLYUNSATURATED_FAT",
+      "POTASSIUM",
+      "PROTEIN",
+      "RIBOFLAVIN",
+      "SATURATED_FAT",
+      "SELENIUM",
+      "SODIUM",
+      "SUGAR",
+      "THIAMIN",
+      "TRANS_FAT",
+      "UNSATURATED_FAT",
+      "VITAMIN_A",
+      "VITAMIN_B12",
+      "VITAMIN_B6",
+      "VITAMIN_C",
+      "VITAMIN_D",
+      "VITAMIN_E",
+      "VITAMIN_K",
+      "ZINC",
+      "FOLATE"
+     ],
+     "type": "string"
+    },
+    "quantity": {
+     "$ref": "WeightQuantityRollup"
+    }
+   }
+  },
+  "NutritionLog": {
+   "id": "NutritionLog",
+   "properties": {
+    "mealType": {
+     "enum": [
+      "MEAL_TYPE_UNSPECIFIED",
+      "BEFORE_BREAKFAST",
+      "BREAKFAST",
+      "BEFORE_LUNCH",
+      "LUNCH",
+      "BEFORE_DINNER",
+      "DINNER",
+      "AFTER_DINNER",
+      "SNACK",
+      "ANYTIME"
+     ],
+     "type": "string"
+    },
+    "foodDisplayName": {
+     "type": "string"
+    },
+    "food": {
+     "type": "string"
+    },
+    "interval": {
+     "$ref": "SessionTimeInterval"
+    },
+    "nutrients": {
+     "items": {
+      "$ref": "NutrientQuantity"
+     },
+     "type": "array"
+    },
+    "totalFat": {
+     "$ref": "WeightQuantity"
+    },
+    "energy": {
+     "$ref": "EnergyQuantity"
+    },
+    "serving": {
+     "$ref": "Serving"
+    },
+    "totalCarbohydrate": {
+     "$ref": "WeightQuantity"
+    },
+    "energyFromFat": {
+     "$ref": "EnergyQuantity"
+    }
+   },
+   "type": "object"
+  },
+  "NutritionLogRollupValue": {
+   "id": "NutritionLogRollupValue",
+   "properties": {
+    "totalFat": {
+     "$ref": "WeightQuantityRollup"
+    },
+    "energyFromFat": {
+     "$ref": "EnergyQuantityRollup"
+    },
+    "nutrients": {
+     "items": {
+      "$ref": "NutrientQuantityRollup"
+     },
+     "type": "array"
+    },
+    "totalCarbohydrate": {
+     "$ref": "WeightQuantityRollup"
+    },
+    "energy": {
+     "$ref": "EnergyQuantityRollup"
+    }
+   },
+   "type": "object"
+  },
+  "ObservationSampleTime": {
+   "type": "object",
+   "properties": {
+    "physicalTime": {
+     "format": "google-datetime",
+     "type": "string"
+    },
+    "utcOffset": {
+     "format": "google-duration",
+     "type": "string"
+    },
+    "civilTime": {
+     "$ref": "CivilDateTime",
+     "readOnly": true
+    }
+   },
+   "id": "ObservationSampleTime"
+  },
+  "ObservationTimeInterval": {
+   "type": "object",
+   "properties": {
+    "startUtcOffset": {
+     "type": "string",
+     "format": "google-duration"
+    },
+    "civilStartTime": {
+     "readOnly": true,
+     "$ref": "CivilDateTime"
+    },
+    "civilEndTime": {
+     "$ref": "CivilDateTime",
+     "readOnly": true
+    },
+    "startTime": {
+     "type": "string",
+     "format": "google-datetime"
+    },
+    "endUtcOffset": {
+     "type": "string",
+     "format": "google-duration"
+    },
+    "endTime": {
+     "format": "google-datetime",
+     "type": "string"
+    }
+   },
+   "id": "ObservationTimeInterval"
+  },
+  "OutOfBedSegment": {
+   "type": "object",
+   "id": "OutOfBedSegment",
+   "properties": {
+    "startUtcOffset": {
+     "type": "string",
+     "format": "google-duration"
+    },
+    "startTime": {
+     "format": "google-datetime",
+     "type": "string"
+    },
+    "endTime": {
+     "type": "string",
+     "format": "google-datetime"
+    },
+    "endUtcOffset": {
+     "format": "google-duration",
+     "type": "string"
+    }
+   }
+  },
+  "ReconcileDataPointsResponse": {
+   "properties": {
+    "nextPageToken": {
+     "type": "string"
+    },
+    "dataPoints": {
+     "items": {
+      "$ref": "ReconciledDataPoint"
+     },
+     "type": "array"
+    }
+   },
+   "id": "ReconcileDataPointsResponse",
+   "type": "object"
+  },
+  "ReconciledDataPoint": {
+   "type": "object",
+   "properties": {
+    "steps": {
+     "$ref": "Steps"
+    },
+    "dailyVo2Max": {
+     "$ref": "DailyVO2Max"
+    },
+    "dailyOxygenSaturation": {
+     "$ref": "DailyOxygenSaturation"
+    },
+    "activeZoneMinutes": {
+     "$ref": "ActiveZoneMinutes"
+    },
+    "dataPointName": {
+     "type": "string"
+    },
+    "weight": {
+     "$ref": "Weight"
+    },
+    "floors": {
+     "$ref": "Floors"
+    },
+    "dailyHeartRateVariability": {
+     "$ref": "DailyHeartRateVariability"
+    },
+    "exercise": {
+     "$ref": "Exercise"
+    },
+    "sleep": {
+     "$ref": "Sleep"
+    },
+    "dailyRestingHeartRate": {
+     "$ref": "DailyRestingHeartRate"
+    },
+    "nutritionLog": {
+     "$ref": "NutritionLog"
+    },
+    "activeEnergyBurned": {
+     "$ref": "ActiveEnergyBurned"
+    },
+    "dailyRespiratoryRate": {
+     "$ref": "DailyRespiratoryRate"
+    },
+    "hydrationLog": {
+     "$ref": "HydrationLog"
+    },
+    "bodyFat": {
+     "$ref": "BodyFat"
+    },
+    "activeMinutes": {
+     "$ref": "ActiveMinutes"
+    },
+    "distance": {
+     "$ref": "Distance"
+    }
+   },
+   "id": "ReconciledDataPoint"
+  },
+  "Serving": {
+   "id": "Serving",
+   "properties": {
+    "foodMeasurementUnit": {
+     "type": "string"
+    },
+    "amount": {
+     "type": "number",
+     "format": "double"
+    },
+    "foodMeasurementUnitDisplayName": {
+     "readOnly": true,
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "SessionTimeInterval": {
+   "properties": {
+    "civilStartTime": {
+     "$ref": "CivilDateTime",
+     "readOnly": true
+    },
+    "civilEndTime": {
+     "$ref": "CivilDateTime",
+     "readOnly": true
+    },
+    "endTime": {
+     "type": "string",
+     "format": "google-datetime"
+    },
+    "startUtcOffset": {
+     "type": "string",
+     "format": "google-duration"
+    },
+    "startTime": {
+     "format": "google-datetime",
+     "type": "string"
+    },
+    "endUtcOffset": {
+     "format": "google-duration",
+     "type": "string"
+    }
+   },
+   "type": "object",
+   "id": "SessionTimeInterval"
+  },
+  "Sleep": {
+   "properties": {
+    "metadata": {
+     "$ref": "SleepMetadata"
+    },
+    "updateTime": {
+     "format": "google-datetime",
+     "type": "string",
+     "readOnly": true
+    },
+    "stages": {
+     "items": {
+      "$ref": "SleepStage"
+     },
+     "type": "array"
+    },
+    "shortAwakenings": {
+     "type": "array",
+     "readOnly": true,
+     "items": {
+      "$ref": "SleepStage"
+     }
+    },
+    "outOfBedSegments": {
+     "type": "array",
+     "items": {
+      "$ref": "OutOfBedSegment"
+     }
+    },
+    "type": {
+     "enum": [
+      "SLEEP_TYPE_UNSPECIFIED",
+      "CLASSIC",
+      "STAGES"
+     ],
+     "type": "string"
+    },
+    "interval": {
+     "$ref": "SessionTimeInterval"
+    },
+    "summary": {
+     "$ref": "SleepSummary",
+     "readOnly": true
+    },
+    "createTime": {
+     "format": "google-datetime",
+     "readOnly": true,
+     "type": "string"
+    }
+   },
+   "id": "Sleep",
+   "type": "object"
+  },
+  "SleepMetadata": {
+   "properties": {
+    "externalId": {
+     "type": "string"
+    },
+    "processed": {
+     "readOnly": true,
+     "type": "boolean"
+    },
+    "nap": {
+     "readOnly": true,
+     "type": "boolean"
+    },
+    "stagesStatus": {
+     "enum": [
+      "STAGES_STATE_UNSPECIFIED",
+      "REJECTED_COVERAGE",
+      "REJECTED_MAX_GAP",
+      "REJECTED_START_GAP",
+      "REJECTED_END_GAP",
+      "REJECTED_NAP",
+      "REJECTED_SERVER",
+      "TIMEOUT",
+      "SUCCEEDED",
+      "PROCESSING_INTERNAL_ERROR"
+     ],
+     "type": "string",
+     "readOnly": true
+    },
+    "mainSleep": {
+     "type": "boolean",
+     "readOnly": true
+    },
+    "manuallyEdited": {
+     "type": "boolean",
+     "readOnly": true
+    }
+   },
+   "id": "SleepMetadata",
+   "type": "object"
+  },
+  "SleepStage": {
+   "properties": {
+    "createTime": {
+     "type": "string",
+     "format": "google-datetime",
+     "readOnly": true
+    },
+    "type": {
+     "type": "string",
+     "enum": [
+      "SLEEP_STAGE_TYPE_UNSPECIFIED",
+      "AWAKE",
+      "LIGHT",
+      "DEEP",
+      "REM",
+      "ASLEEP",
+      "RESTLESS"
+     ]
+    },
+    "endTime": {
+     "type": "string",
+     "format": "google-datetime"
+    },
+    "startUtcOffset": {
+     "format": "google-duration",
+     "type": "string"
+    },
+    "endUtcOffset": {
+     "format": "google-duration",
+     "type": "string"
+    },
+    "startTime": {
+     "format": "google-datetime",
+     "type": "string"
+    },
+    "updateTime": {
+     "format": "google-datetime",
+     "type": "string",
+     "readOnly": true
+    }
+   },
+   "id": "SleepStage",
+   "type": "object"
+  },
+  "SleepSummary": {
+   "properties": {
+    "minutesAfterWakeUp": {
+     "readOnly": true,
+     "type": "string",
+     "format": "int64"
+    },
+    "minutesInSleepPeriod": {
+     "format": "int64",
+     "readOnly": true,
+     "type": "string"
+    },
+    "stagesSummary": {
+     "items": {
+      "$ref": "StageSummary"
+     },
+     "type": "array",
+     "readOnly": true
+    },
+    "minutesAsleep": {
+     "readOnly": true,
+     "type": "string",
+     "format": "int64"
+    },
+    "minutesAwake": {
+     "readOnly": true,
+     "format": "int64",
+     "type": "string"
+    },
+    "minutesToFallAsleep": {
+     "format": "int64",
+     "readOnly": true,
+     "type": "string"
+    }
+   },
+   "id": "SleepSummary",
+   "type": "object"
+  },
+  "SplitSummary": {
+   "id": "SplitSummary",
+   "properties": {
+    "startUtcOffset": {
+     "type": "string",
+     "format": "google-duration"
+    },
+    "endTime": {
+     "type": "string",
+     "format": "google-datetime"
+    },
+    "startTime": {
+     "format": "google-datetime",
+     "type": "string"
+    },
+    "splitType": {
+     "type": "string",
+     "enum": [
+      "SPLIT_TYPE_UNSPECIFIED",
+      "MANUAL",
+      "DURATION",
+      "DISTANCE",
+      "CALORIES"
+     ]
+    },
+    "endUtcOffset": {
+     "format": "google-duration",
+     "type": "string"
+    },
+    "activeDuration": {
+     "type": "string",
+     "format": "google-duration",
+     "readOnly": true
+    },
+    "metricsSummary": {
+     "$ref": "MetricsSummary"
+    }
+   },
+   "type": "object"
+  },
+  "StageSummary": {
+   "type": "object",
+   "id": "StageSummary",
+   "properties": {
+    "type": {
+     "readOnly": true,
+     "enum": [
+      "SLEEP_STAGE_TYPE_UNSPECIFIED",
+      "AWAKE",
+      "LIGHT",
+      "DEEP",
+      "REM",
+      "ASLEEP",
+      "RESTLESS"
+     ],
+     "type": "string"
+    },
+    "minutes": {
+     "readOnly": true,
+     "format": "int64",
+     "type": "string"
+    },
+    "count": {
+     "type": "string",
+     "format": "int64",
+     "readOnly": true
+    }
+   }
+  },
+  "Status": {
+   "properties": {
+    "message": {
+     "type": "string"
+    },
+    "details": {
+     "items": {
+      "additionalProperties": {
+       "type": "any"
+      },
+      "type": "object"
+     },
+     "type": "array"
+    },
+    "code": {
+     "format": "int32",
+     "type": "integer"
+    }
+   },
+   "id": "Status",
+   "type": "object"
+  },
+  "Steps": {
+   "properties": {
+    "interval": {
+     "$ref": "ObservationTimeInterval"
+    },
+    "count": {
+     "type": "string",
+     "format": "int64"
+    }
+   },
+   "type": "object",
+   "id": "Steps"
+  },
+  "StepsRollupValue": {
+   "id": "StepsRollupValue",
+   "properties": {
+    "countSum": {
+     "type": "string",
+     "format": "int64"
+    }
+   },
+   "type": "object"
+  },
+  "TimeInHeartRateZones": {
+   "id": "TimeInHeartRateZones",
+   "properties": {
+    "moderateTime": {
+     "type": "string",
+     "format": "google-duration"
+    },
+    "peakTime": {
+     "format": "google-duration",
+     "type": "string"
+    },
+    "vigorousTime": {
+     "type": "string",
+     "format": "google-duration"
+    },
+    "lightTime": {
+     "type": "string",
+     "format": "google-duration"
+    }
+   },
+   "type": "object"
+  },
+  "TimeOfDay": {
+   "id": "TimeOfDay",
+   "type": "object",
+   "properties": {
+    "hours": {
+     "format": "int32",
+     "type": "integer"
+    },
+    "minutes": {
+     "format": "int32",
+     "type": "integer"
+    },
+    "nanos": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "seconds": {
+     "format": "int32",
+     "type": "integer"
+    }
+   }
+  },
+  "TotalCaloriesRollupValue": {
+   "id": "TotalCaloriesRollupValue",
+   "type": "object",
+   "properties": {
+    "kcalSum": {
+     "type": "number",
+     "format": "double"
+    }
+   }
+  },
+  "VolumeQuantity": {
+   "properties": {
+    "milliliters": {
+     "type": "number",
+     "format": "double"
+    },
+    "userProvidedUnit": {
+     "enum": [
+      "VOLUME_UNIT_UNSPECIFIED",
+      "CUP_IMPERIAL",
+      "CUP_US",
+      "FLUID_OUNCE_IMPERIAL",
+      "FLUID_OUNCE_US",
+      "LITER",
+      "MILLILITER",
+      "PINT_IMPERIAL",
+      "PINT_US"
+     ],
+     "type": "string"
+    }
+   },
+   "type": "object",
+   "id": "VolumeQuantity"
+  },
+  "VolumeQuantityRollup": {
+   "id": "VolumeQuantityRollup",
+   "type": "object",
+   "properties": {
+    "millilitersSum": {
+     "format": "double",
+     "type": "number"
+    },
+    "userProvidedUnitLast": {
+     "enum": [
+      "VOLUME_UNIT_UNSPECIFIED",
+      "CUP_IMPERIAL",
+      "CUP_US",
+      "FLUID_OUNCE_IMPERIAL",
+      "FLUID_OUNCE_US",
+      "LITER",
+      "MILLILITER",
+      "PINT_IMPERIAL",
+      "PINT_US"
+     ],
+     "type": "string"
+    }
+   }
+  },
+  "Weight": {
+   "properties": {
+    "sampleTime": {
+     "$ref": "ObservationSampleTime"
+    },
+    "weightGrams": {
+     "format": "double",
+     "type": "number"
+    },
+    "notes": {
+     "type": "string"
+    }
+   },
+   "id": "Weight",
+   "type": "object"
+  },
+  "WeightQuantity": {
+   "id": "WeightQuantity",
+   "type": "object",
+   "properties": {
+    "grams": {
+     "type": "number",
+     "format": "double"
+    },
+    "userProvidedUnit": {
+     "enum": [
+      "WEIGHT_UNIT_UNSPECIFIED",
+      "GRAM",
+      "KILOGRAM",
+      "OUNCE",
+      "POUND",
+      "STONE",
+      "MILLIGRAM",
+      "MICROGRAM",
+      "NANOGRAM"
+     ],
+     "type": "string"
+    }
+   }
+  },
+  "WeightQuantityRollup": {
+   "properties": {
+    "gramsSum": {
+     "format": "double",
+     "type": "number"
+    },
+    "userProvidedUnitLast": {
+     "enum": [
+      "WEIGHT_UNIT_UNSPECIFIED",
+      "GRAM",
+      "KILOGRAM",
+      "OUNCE",
+      "POUND",
+      "STONE",
+      "MILLIGRAM",
+      "MICROGRAM",
+      "NANOGRAM"
+     ],
+     "type": "string"
+    }
+   },
+   "type": "object",
+   "id": "WeightQuantityRollup"
+  },
+  "WeightRollupValue": {
+   "properties": {
+    "weightGramsAvg": {
+     "type": "number",
+     "format": "double"
+    }
+   },
+   "id": "WeightRollupValue",
+   "type": "object"
+  }
+ }
+}

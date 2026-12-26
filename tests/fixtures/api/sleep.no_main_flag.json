@@ -1,0 +1,139 @@
+{
+  "dataPoints": [
+    {
+      "dataPointName": "users/me/dataTypes/sleep/dataPoints/fake-sleep-4",
+      "sleep": {
+        "interval": {
+          "startTime": "2031-01-15T18:00:00Z",
+          "startUtcOffset": "-18000s",
+          "endTime": "2031-01-15T18:30:00Z",
+          "endUtcOffset": "-18000s",
+          "civilStartTime": {
+            "date": {
+              "year": 2031,
+              "month": 1,
+              "day": 15
+            },
+            "time": {
+              "hours": 13
+            }
+          },
+          "civilEndTime": {
+            "date": {
+              "year": 2031,
+              "month": 1,
+              "day": 15
+            },
+            "time": {
+              "hours": 13,
+              "minutes": 30
+            }
+          }
+        },
+        "type": "CLASSIC",
+        "stages": [
+          {
+            "startTime": "2031-01-15T18:00:00Z",
+            "startUtcOffset": "-18000s",
+            "endTime": "2031-01-15T18:30:00Z",
+            "endUtcOffset": "-18000s",
+            "type": "ASLEEP"
+          }
+        ],
+        "metadata": {
+          "processed": true,
+          "nap": true
+        },
+        "summary": {
+          "minutesInSleepPeriod": "30",
+          "minutesAsleep": "30",
+          "minutesAwake": "0",
+          "minutesToFallAsleep": "0",
+          "minutesAfterWakeUp": "0",
+          "stagesSummary": [
+            {
+              "type": "ASLEEP",
+              "minutes": "30",
+              "count": "1"
+            }
+          ]
+        },
+        "createTime": "2031-01-15T18:39:00Z",
+        "updateTime": "2031-01-15T18:39:00Z"
+      }
+    },
+    {
+      "dataPointName": "users/me/dataTypes/sleep/dataPoints/fake-sleep-5",
+      "sleep": {
+        "interval": {
+          "startTime": "2031-01-15T06:00:00Z",
+          "startUtcOffset": "-18000s",
+          "endTime": "2031-01-15T11:20:00Z",
+          "endUtcOffset": "-18000s",
+          "civilStartTime": {
+            "date": {
+              "year": 2031,
+              "month": 1,
+              "day": 15
+            },
+            "time": {
+              "hours": 1
+            }
+          },
+          "civilEndTime": {
+            "date": {
+              "year": 2031,
+              "month": 1,
+              "day": 15
+            },
+            "time": {
+              "hours": 6,
+              "minutes": 20
+            }
+          }
+        },
+        "type": "CLASSIC",
+        "stages": [
+          {
+            "startTime": "2031-01-15T06:00:00Z",
+            "startUtcOffset": "-18000s",
+            "endTime": "2031-01-15T11:00:00Z",
+            "endUtcOffset": "-18000s",
+            "type": "ASLEEP"
+          },
+          {
+            "startTime": "2031-01-15T11:00:00Z",
+            "startUtcOffset": "-18000s",
+            "endTime": "2031-01-15T11:20:00Z",
+            "endUtcOffset": "-18000s",
+            "type": "AWAKE"
+          }
+        ],
+        "metadata": {
+          "processed": true
+        },
+        "summary": {
+          "minutesInSleepPeriod": "320",
+          "minutesAsleep": "300",
+          "minutesAwake": "20",
+          "minutesToFallAsleep": "0",
+          "minutesAfterWakeUp": "0",
+          "stagesSummary": [
+            {
+              "type": "ASLEEP",
+              "minutes": "300",
+              "count": "1"
+            },
+            {
+              "type": "AWAKE",
+              "minutes": "20",
+              "count": "1"
+            }
+          ]
+        },
+        "createTime": "2031-01-15T11:29:00Z",
+        "updateTime": "2031-01-15T11:29:00Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "dataPoints": [
+    {
+      "dailyHeartRateVariability": {
+        "date": {
+          "year": 2031,
+          "month": 1,
+          "day": 15
+        },
+        "averageHeartRateVariabilityMilliseconds": 44.4,
+        "nonRemHeartRateBeatsPerMinute": "52",
+        "entropy": 2.5,
+        "deepSleepRootMeanSquareOfSuccessiveDifferencesMilliseconds": 41.1
+      }
+    }
+  ]
+}

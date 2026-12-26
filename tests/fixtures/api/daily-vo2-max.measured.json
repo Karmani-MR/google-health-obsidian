@@ -1,0 +1,15 @@
+{
+  "dataPoints": [
+    {
+      "dailyVo2Max": {
+        "date": {
+          "year": 2031,
+          "month": 1,
+          "day": 15
+        },
+        "vo2Max": 45.5,
+        "estimated": false
+      }
+    }
+  ]
+}

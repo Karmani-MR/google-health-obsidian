@@ -1,0 +1,29 @@
+{
+  "rollupDataPoints": [
+    {
+      "civilStartTime": {
+        "date": {
+          "year": 2031,
+          "month": 1,
+          "day": 15
+        },
+        "time": {}
+      },
+      "civilEndTime": {
+        "date": {
+          "year": 2031,
+          "month": 1,
+          "day": 15
+        },
+        "time": {
+          "hours": 23,
+          "minutes": 59,
+          "seconds": 59
+        }
+      },
+      "steps": {
+        "countSum": "4321"
+      }
+    }
+  ]
+}

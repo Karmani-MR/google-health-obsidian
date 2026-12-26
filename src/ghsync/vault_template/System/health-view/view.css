@@ -1,0 +1,48 @@
+/* Health views (__FOLDER__/System/health-view). */
+.health-view { --file-line-width: 100%; }
+:is(.markdown-preview-view, .markdown-source-view.is-live-preview).health-view .metadata-container.metadata-container:not(.mod-error) { display: none; } /* still visible in source mode */
+.hv { font-size: var(--font-ui-small); margin: 0.25em 0 1em; }
+.hv *, .hv *::before { box-sizing: border-box; }
+.hv p.hv-note, .hv .hv-note { margin: 0; color: var(--text-muted); font-size: var(--font-ui-smaller); line-height: 1.45; }
+.hv .is-good { color: var(--text-success); }
+.hv .is-bad, .hv .hv-note.is-bad { color: var(--text-warning, #e0a94a); }
+
+/* last-week cards */
+.hv-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-bottom: 8px; }
+.hv-card { padding: 10px 12px; border: 1px solid var(--background-modifier-border); border-radius: 8px; background: var(--background-secondary); }
+.hv-k { color: var(--text-muted); font-size: var(--font-ui-smaller); }
+.hv-v { margin: 2px 0; color: var(--text-normal); font-size: 1.5em; font-weight: 650; font-variant-numeric: tabular-nums; }
+.hv-d { color: var(--text-muted); font-size: var(--font-ui-smaller); }
+
+/* controls */
+.hv-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 14px 0 10px; }
+.hv-seg { display: inline-flex; padding: 2px; border: 1px solid var(--background-modifier-border); border-radius: 8px; background: var(--background-secondary); }
+.hv .hv-seg button { height: auto; padding: 4px 11px; border: 0; border-radius: 6px; background: transparent; box-shadow: none; color: var(--text-muted); font-size: var(--font-ui-smaller); cursor: pointer; }
+.hv .hv-seg button.is-on { background: var(--background-modifier-hover); color: var(--text-normal); font-weight: 600; }
+
+/* charts */
+.hv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 12px; grid-auto-flow: dense; }
+.hv-panel { min-width: 0; padding: 12px 14px; border: 1px solid var(--background-modifier-border); border-radius: 8px; background: var(--background-secondary); }
+.hv-panel.is-wide { grid-column: 1 / -1; }
+.hv .hv-panel h4 { margin: 0 0 2px; font-size: var(--font-ui-medium); font-weight: 650; }
+.hv-chart { position: relative; height: 230px; margin-top: 6px; }
+
+/* spreadsheet */
+.hv-scroll { max-height: 72vh; margin: 12px 0 8px; overflow: auto; border: 1px solid var(--background-modifier-border); border-radius: 8px; }
+.hv table.hv-table { width: max-content; min-width: 100%; margin: 0; border-collapse: separate; border-spacing: 0; font-size: var(--font-ui-smaller); font-variant-numeric: tabular-nums; }
+.hv .hv-table :is(th, td) { padding: 5px 10px; border: 0; border-right: 1px solid var(--background-modifier-border); border-bottom: 1px solid var(--background-modifier-border); background: var(--background-primary); color: var(--text-normal); text-align: left; white-space: nowrap; }
+.hv .hv-table tbody tr td:nth-child(n) { background: var(--background-primary); font-size: var(--font-ui-small); }
+.hv .hv-table tbody tr:hover td:nth-child(n), .hv .hv-table tbody tr td.is-sel:nth-child(n), .hv .hv-table thead th:nth-child(n) { background: var(--background-secondary); }
+.hv .hv-table .is-num { text-align: right; }
+.hv .hv-table thead th { font-size: var(--font-ui-smaller); }
+.hv .hv-table th { position: sticky; top: 0; z-index: 2; border-top: 2px solid var(--g, var(--background-modifier-border)); background: var(--background-secondary); }
+.hv .hv-table .hv-first { position: sticky; left: 0; z-index: 1; font-weight: 600; }
+.hv .hv-table th.hv-first { z-index: 3; }
+.hv .hv-table th.is-sel .hv-h { text-decoration: underline; text-underline-offset: 3px; }
+.hv .hv-table tr:is(.is-off, .is-dim) td { color: var(--text-faint); }
+.hv .hv-table button { height: auto; padding: 0; border: 0; background: transparent; box-shadow: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.hv .hv-table button.hv-sort { margin-left: 6px; color: var(--text-faint); }
+.hv .hv-table button.hv-sort.is-on { color: var(--text-accent); }
+.hv-unit { margin-left: 4px; color: var(--text-faint); font-weight: 400; }
+.hv-event { margin-left: 8px; padding: 1px 6px; border-radius: 4px; background: color-mix(in srgb, #f0776c 22%, transparent); font-weight: 500; }
+.hv button:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 1px; }

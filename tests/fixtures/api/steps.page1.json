@@ -1,0 +1,47 @@
+{
+  "rollupDataPoints": [
+    {
+      "civilStartTime": {
+        "date": {
+          "year": 2031,
+          "month": 1,
+          "day": 16
+        },
+        "time": {}
+      },
+      "civilEndTime": {
+        "date": {
+          "year": 2031,
+          "month": 1,
+          "day": 17
+        },
+        "time": {}
+      },
+      "steps": {
+        "countSum": "0"
+      }
+    },
+    {
+      "civilStartTime": {
+        "date": {
+          "year": 2031,
+          "month": 1,
+          "day": 15
+        },
+        "time": {}
+      },
+      "civilEndTime": {
+        "date": {
+          "year": 2031,
+          "month": 1,
+          "day": 16
+        },
+        "time": {}
+      },
+      "steps": {
+        "countSum": "4321"
+      }
+    }
+  ],
+  "nextPageToken": "fake-page-token-2"
+}

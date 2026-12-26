@@ -1,0 +1,38 @@
+{
+  "rollupDataPoints": [
+    {
+      "civilStartTime": {
+        "date": {
+          "year": 2031,
+          "month": 1,
+          "day": 15
+        },
+        "time": {}
+      },
+      "civilEndTime": {
+        "date": {
+          "year": 2031,
+          "month": 1,
+          "day": 16
+        },
+        "time": {}
+      },
+      "activeMinutes": {
+        "activeMinutesRollupByActivityLevel": [
+          {
+            "activityLevel": "LIGHT",
+            "activeMinutesSum": "0"
+          },
+          {
+            "activityLevel": "MODERATE",
+            "activeMinutesSum": "0"
+          },
+          {
+            "activityLevel": "VIGOROUS",
+            "activeMinutesSum": "0"
+          }
+        ]
+      }
+    }
+  ]
+}

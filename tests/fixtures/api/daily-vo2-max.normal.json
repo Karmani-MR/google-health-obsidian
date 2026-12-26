@@ -1,0 +1,17 @@
+{
+  "dataPoints": [
+    {
+      "dailyVo2Max": {
+        "date": {
+          "year": 2031,
+          "month": 1,
+          "day": 15
+        },
+        "vo2Max": 44.4,
+        "estimated": true,
+        "cardioFitnessLevel": "GOOD",
+        "vo2MaxCovariance": 0.5
+      }
+    }
+  ]
+}

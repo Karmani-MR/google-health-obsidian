@@ -1,0 +1,42 @@
+{
+  "dataPoints": [
+    {
+      "dataPointName": "users/me/dataTypes/exercise/dataPoints/fake-exercise-4",
+      "exercise": {
+        "interval": {
+          "startTime": "2031-01-15T17:00:00Z",
+          "startUtcOffset": "-18000s",
+          "endTime": "2031-01-15T17:10:00Z",
+          "endUtcOffset": "-18000s",
+          "civilStartTime": {
+            "date": {
+              "year": 2031,
+              "month": 1,
+              "day": 15
+            },
+            "time": {
+              "hours": 12
+            }
+          },
+          "civilEndTime": {
+            "date": {
+              "year": 2031,
+              "month": 1,
+              "day": 15
+            },
+            "time": {
+              "hours": 12,
+              "minutes": 10
+            }
+          }
+        },
+        "exerciseType": "WALKING",
+        "exerciseMetadata": {
+          "hasGps": false
+        },
+        "createTime": "2031-01-15T17:13:00Z",
+        "updateTime": "2031-01-15T17:13:00Z"
+      }
+    }
+  ]
+}

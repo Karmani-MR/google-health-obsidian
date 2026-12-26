@@ -1,0 +1,106 @@
+{
+  "dataPoints": [
+    {
+      "dataPointName": "users/me/dataTypes/sleep/dataPoints/fake-sleep-3",
+      "sleep": {
+        "interval": {
+          "startTime": "2031-01-15T05:30:00Z",
+          "startUtcOffset": "-18000s",
+          "endTime": "2031-01-15T12:30:00Z",
+          "endUtcOffset": "-18000s",
+          "civilStartTime": {
+            "date": {
+              "year": 2031,
+              "month": 1,
+              "day": 15
+            },
+            "time": {
+              "minutes": 30
+            }
+          },
+          "civilEndTime": {
+            "date": {
+              "year": 2031,
+              "month": 1,
+              "day": 15
+            },
+            "time": {
+              "hours": 7,
+              "minutes": 30
+            }
+          }
+        },
+        "type": "CLASSIC",
+        "stages": [
+          {
+            "startTime": "2031-01-15T05:30:00Z",
+            "startUtcOffset": "-18000s",
+            "endTime": "2031-01-15T08:50:00Z",
+            "endUtcOffset": "-18000s",
+            "type": "ASLEEP"
+          },
+          {
+            "startTime": "2031-01-15T08:50:00Z",
+            "startUtcOffset": "-18000s",
+            "endTime": "2031-01-15T09:00:00Z",
+            "endUtcOffset": "-18000s",
+            "type": "RESTLESS"
+          },
+          {
+            "startTime": "2031-01-15T09:00:00Z",
+            "startUtcOffset": "-18000s",
+            "endTime": "2031-01-15T12:00:00Z",
+            "endUtcOffset": "-18000s",
+            "type": "ASLEEP"
+          },
+          {
+            "startTime": "2031-01-15T12:00:00Z",
+            "startUtcOffset": "-18000s",
+            "endTime": "2031-01-15T12:15:00Z",
+            "endUtcOffset": "-18000s",
+            "type": "AWAKE"
+          },
+          {
+            "startTime": "2031-01-15T12:15:00Z",
+            "startUtcOffset": "-18000s",
+            "endTime": "2031-01-15T12:30:00Z",
+            "endUtcOffset": "-18000s",
+            "type": "ASLEEP"
+          }
+        ],
+        "metadata": {
+          "processed": true,
+          "nap": false,
+          "mainSleep": true,
+          "stagesStatus": "REJECTED_COVERAGE"
+        },
+        "summary": {
+          "minutesInSleepPeriod": "420",
+          "minutesAsleep": "395",
+          "minutesAwake": "25",
+          "minutesToFallAsleep": "0",
+          "minutesAfterWakeUp": "0",
+          "stagesSummary": [
+            {
+              "type": "ASLEEP",
+              "minutes": "395",
+              "count": "3"
+            },
+            {
+              "type": "RESTLESS",
+              "minutes": "10",
+              "count": "1"
+            },
+            {
+              "type": "AWAKE",
+              "minutes": "15",
+              "count": "1"
+            }
+          ]
+        },
+        "createTime": "2031-01-15T12:39:00Z",
+        "updateTime": "2031-01-15T12:39:00Z"
+      }
+    }
+  ]
+}
