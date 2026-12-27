@@ -12,7 +12,7 @@ Used when `output = "spreadsheet"`. No daily notes are created. The two files ar
 - today's row gets last night's sleep and vitals only. Its activity is filled in tomorrow, when it is complete.
 
 Google's API has no sleep score, readiness, cardio load or load ratio. Those columns only change when a
-Takeout export is imported.
+Takeout export is imported. Until then the notes show estimates (health-view/estimate.js), which are never saved here.
 """
 from __future__ import annotations
 

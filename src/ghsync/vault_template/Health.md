@@ -29,5 +29,6 @@ Add a note named `YYYY-MM-DD - what happened` with a `date` property to `Medical
 ## Rules for people and AI assistants
 
 - Health numbers live only in `System/daily.json` and `System/workouts.json`, written by ghsync and `update_health.py`.
-- A blank means nothing was recorded. Never fill, estimate or carry a value forward.
-- Sleep score, readiness, cardio load and load ratio are not in Google's API. To add them, export Google Health from [Google Takeout](https://takeout.google.com) and run `python3 "__FOLDER__/System/update_health.py" ~/Downloads/takeout-*.zip` from the vault folder.
+- A blank means nothing was recorded. Never fill in or carry forward a value in these files.
+- Sleep score, readiness, cardio load and load ratio are not in Google's API. Values marked ≈ are estimates, shown on screen only. Never save them or quote them as Fitbit scores.
+- To replace the estimates with real scores, export Google Health from [Google Takeout](https://takeout.google.com), then click **Import Takeout** and choose every zip. Or run `python3 "__FOLDER__/System/update_health.py" ~/Downloads/takeout-*.zip` from the vault folder.

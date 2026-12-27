@@ -8,7 +8,7 @@ The picture uses invented data.
 
 - **Read-only.** It can't change anything in your Google account.
 - **Yours only.** You make your own free Google key. Your data goes from Google to your vault, with no server in between.
-- **Honest.** A blank means nothing was recorded. Nothing is guessed or carried forward.
+- **Honest.** A blank means nothing was recorded. The only estimates are four scores Google keeps out of its API. They are marked with ≈ and never saved.
 
 **Status:** new. Since December 2026 it has been running on one Mac, with one Fitbit. Nobody has reported on other setups yet. This is not a medical device, and it is not affiliated with Google, Fitbit or Obsidian.
 
@@ -84,13 +84,34 @@ The numbers live in `System/daily.json` and `System/workouts.json`. Distances ar
 
 ### Scores Google keeps out of its API
 
-Sleep score, readiness, cardio load and load ratio can't be synced. To add them, export Google Health from [Google Takeout](https://takeout.google.com) and run this from your vault folder:
+Sleep score, readiness, cardio load and load ratio can't be synced. They come from a [Google Takeout](https://takeout.google.com) export of Google Health, and are estimated in between:
+
+1. Set up an export in Takeout, once or on a schedule, and download its zip files.
+2. In the `Health` note, click **Import Takeout** and choose every zip from that export. It needs Python 3.9 or newer on your Mac.
+3. The real scores fill in and their estimates disappear. Days after the export are estimated until the next one.
+
+You can import as often as you like. Days that aren't in the export are kept. The same import from Terminal, in your vault folder:
 
 ```sh
 python3 "Health/System/update_health.py" ~/Downloads/takeout-*.zip
 ```
 
-You can repeat it whenever you like. It keeps the days that aren't in the export.
+#### How far off the estimates are
+
+**These are not Google's formulas.** Google doesn't publish all of its settings. The estimates come from a small model that learns from your own past scores, on your computer. They start once you have imported more than 40 scored days, and each note shows the average miss for your own data.
+
+On one person's data (June to December 2026), predicting days the model had not seen and relearning every 30 days:
+
+| Score | Days tested | Average miss | Typical miss | Worst miss | Always guessing the average |
+|---|---|---|---|---|---|
+| Sleep score | 113 | 3.6 points | 3 | 15 | 6.1 |
+| Readiness | 101 | 4.5 points | 3 | 31 | 15.1 |
+| Cardio load | 123 | 14% of an average day | 9% | 71% | 70% |
+| Load ratio | 107 | 0.08 | 0.05 | 0.46 | 0.18 |
+
+Use them for the trend, not for any single day. Very bad nights tend to be scored too high. Expect different numbers for another person.
+
+A day stays blank when something the estimate needs is missing, or when an export covers it and Google gave no score. Estimates exist only on screen: they are never written to `daily.json` or sent anywhere. The code is in [estimate.js](src/ghsync/vault_template/System/health-view/estimate.js).
 
 ## How the numbers are chosen
 
@@ -98,6 +119,7 @@ You can repeat it whenever you like. It keeps the days that aren't in the export
 - **Steps** come from the Fitbit when it was worn for 10 hours or more, otherwise from whichever counted more, Fitbit or phone. They are never added together.
 - **Calories and activity** are blank on days the Fitbit wasn't worn, because Google fills those days with an estimate.
 - **Today** gets last night's sleep only. Its activity is added tomorrow, when the day is complete.
+- **An import keeps the larger phone step count**, because an export can miss steps that the sync found.
 - **A saved value is never replaced by a blank.** Each run checks the last 7 days again, because Fitbit data often arrives late.
 
 ## Connect an AI assistant (MCP)
@@ -193,13 +215,21 @@ Also relied on: [dailyRollUp](https://developers.google.com/health/reference/res
 - **Mac only, in practice.** The tests also run on Linux, but the schedule and the setup steps are written for macOS.
 - **Google can change its rules** for personal projects or for the API.
 
+## Update
+
+```sh
+cd ~/Developer/google-health-obsidian && git pull && uv sync --frozen --no-dev
+```
+
+`init` never overwrites your notes. To get new charts or a new import script, move the `health-view` folder and `update_health.py` out of your vault's `System` folder, then run `ghsync init VAULT` again with the same vault and `--folder`. Your data files stay as they are.
+
 ## Tests
 
 ```sh
 uv sync --frozen && uv run --frozen pytest
 ```
 
-All tests run offline with invented data dated 2031.
+All tests run offline with invented data dated 2031. The tests of the estimates need [Node](https://nodejs.org) and are skipped without it.
 
 ## License
 

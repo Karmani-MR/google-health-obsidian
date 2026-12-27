@@ -9,7 +9,11 @@ Writes the two data files next to this script, the only place health numbers liv
 Read them in Obsidian: [[Health Data]] is the spreadsheet and [[Charts]] is the trends.
 
 Running it again is safe. Days in the new export are refreshed, days that are not in it are
-kept, and a value already saved is never replaced by a blank.
+kept, and a value already saved is never replaced by a blank. Phone steps and distance keep the
+larger value, because an export can miss some that the sync found.
+
+Sleep score, readiness, cardio load and load ratio come only from here. Until a day is imported,
+the notes show an estimate for it, marked with ≈. Estimates are never saved in these files.
 
 Rules
 - Days are dates in your own time zone. A night of sleep belongs to the day you woke up.
@@ -40,6 +44,7 @@ sleep_hours nap_hours bedtime wake_time sleep_efficiency_pct deep_min rem_min li
 readiness resting_hr hrv_ms avg_hr min_hr max_hr respiratory_rate spo2_pct spo2_low_pct skin_temp_vs_usual_f
 weight_lb vo2_max
 steps_source steps_fitbit steps_phone distance_fitbit_km distance_phone_km""".split()
+SCORES = "sleep_score readiness cardio_load load_ratio".split()  # only Takeout has these
 WCOLS = "date start end type minutes avg_hr max_hr calories logged_by note id".split()
 
 
@@ -307,12 +312,15 @@ def main(paths):
         sys.exit(__doc__)
     fresh, fresh_w = read_export(Export(paths))
     if not fresh:
-        sys.exit("No Google Health data found in those files. Nothing was changed.")
+        sys.exit("No Google Health data found in those files.")
     fresh.pop(max(fresh), None)  # the export day is incomplete
     last = max(fresh)
     rows, workouts = load(DAILY, "date"), load(WORKOUTS, "id")
     before = len(rows)
     for d, r in fresh.items():
+        for c in ("steps_phone", "distance_phone_km"):
+            if (number(rows.get(d, {}).get(c)) or 0) > (number(r.get(c)) or 0):
+                r.pop(c, None)
         rows.setdefault(d, {}).update({k: v for k, v in r.items() if v != ""})
     workouts.update({k: w for k, w in fresh_w.items() if w["date"] <= last})
     table = finish(rows, workouts)
@@ -320,6 +328,8 @@ def main(paths):
     save(WORKOUTS, WCOLS, sorted(workouts.values(), key=lambda w: (w["date"], w["start"])))
     print(f"{DAILY.name}: {len(table)} days, {table[0]['date']} to {table[-1]['date']} ({before} before)")
     print(f"{WORKOUTS.name}: {len(workouts)} workouts")
+    scored = [r["date"] for r in table if any(r.get(c) for c in SCORES)]
+    print(f"Imported. Real scores through {scored[-1]}." if scored else "Imported. The export has no scores yet.")
 
 
 if __name__ == "__main__":

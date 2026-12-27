@@ -4,6 +4,9 @@
  *
  * Reads System/daily.json and System/workouts.json (written by ghsync and System/update_health.py) and the
  * dates of notes in "__FOLDER__/Medical Records", which show up as markers on the charts.
+ *
+ * Scores Google keeps out of its API are estimated by estimate.js until the next Takeout import. They are marked
+ * with ≈, exist only on screen, and are never written to a file.
  */
 const app = dv.app, { DateTime } = dv.luxon;
 const mode = (input && input.mode) || "charts";
@@ -92,8 +95,8 @@ const events = dv.pages('"__FOLDER__/Medical Records"').where(p => p.date && p.d
 
 // Dataview re-runs this on every vault change. If nothing here changed, put the same view back untouched.
 const views = (window.__healthViews ||= {});
-const code = await app.vault.adapter.stat(`${SYS}/health-view/view.js`);
-const stamp = [code.mtime, ...stats.map(s => s.mtime), JSON.stringify(events), document.body.classList.contains("theme-dark")].join("|");
+const code = await Promise.all(["view.js", "estimate.js"].map(f => app.vault.adapter.stat(`${SYS}/health-view/${f}`)));
+const stamp = [...code.map(s => s && s.mtime), ...stats.map(s => s.mtime), JSON.stringify(events), document.body.classList.contains("theme-dark")].join("|");
 const viewId = `${mode}:${(dv.current() || { file: {} }).file.path}`, old = views[viewId];
 if (run !== box.healthRun) return;
 if (old && old.stamp === stamp && !old.root.isConnected) { box.appendChild(old.root); return; }
@@ -102,6 +105,7 @@ if (old && !old.root.isConnected) old.charts.forEach(c => c && c.destroy());
 const [daily, workouts] = (await Promise.all(files.map(f => app.vault.adapter.read(f)))).map(t => {
   const j = JSON.parse(t); return j.rows.map(r => Object.fromEntries(j.columns.map((c, i) => [c, r[i]])));
 });
+const estimate = code[1] && new Function(`${await app.vault.adapter.read(`${SYS}/health-view/estimate.js`)}\nreturn estimate;`)();
 if (run !== box.healthRun) return;
 box.querySelectorAll(":scope > .hv").forEach(x => x.remove());
 const root = el("div", "hv", null, box), charts = [];
@@ -110,6 +114,11 @@ if (!daily.length) { el("p", "hv-note", "No health data yet. Run ghsync backfill
 const last = daily[daily.length - 1].date;
 // Today has only last night's sleep until its activity syncs tomorrow, so sleep counts as worn too.
 const worn = r => r.wear_hours != null || r.steps_fitbit != null || r.sleep_hours != null;
+// Estimates fill blanks in this copy of the rows only. r.est names the scores that are estimates.
+const guessed = estimate ? estimate(daily) : { through: null, days: {}, error: {} };
+for (const r of daily) if (guessed.days[r.date]) { r.est = guessed.days[r.date]; Object.assign(r, r.est); }
+const isEst = (rows, k) => rows.some(r => r.est && r.est[k] != null);
+const off = k => { const e = guessed.error[k]; return e ? `off by ${show(e.miss, k === "cardio_load" ? "readiness" : k)} on average` : "accuracy not known yet"; };
 const firstWorn = (daily.find(worn) || { date: "9999-12-31" }).date;
 
 // ---------- charts ----------
@@ -151,6 +160,9 @@ const rolling = (all, k) => { const v = all.map(r => typeof k === "function" ? k
 const lineSet = (label, data, color, o = {}) => ({ type: "line", label, data, borderColor: color, backgroundColor: color, borderWidth: 2.25, pointRadius: 0, pointHoverRadius: 4, tension: 0.25, spanGaps: false, order: 0, ...o });
 const dotSet = (label, data, color, o = {}) => ({ type: "line", label, data, showLine: false, borderColor: alpha(color, 0.5), backgroundColor: alpha(color, 0.5), pointRadius: data.length > 120 ? 1.8 : 2.6, pointHoverRadius: 4, order: 1, ...o });
 const barSet = (label, data, color, o = {}) => ({ type: "bar", label, data, backgroundColor: color, borderWidth: 0, borderRadius: 2, categoryPercentage: 0.9, barPercentage: 0.95, order: 2, ...o });
+const real = (rows, k) => rows.map(r => r.est && r.est[k] != null ? null : num(r, k));
+// Hollow dots are estimates.
+const daySets = (rows, k, color) => [dotSet("Each day", real(rows, k), color), ...(isEst(rows, k) ? [dotSet("Estimate", rows.map(r => r.est ? r.est[k] : null), color, { backgroundColor: "transparent", borderColor: color, borderWidth: 1.5, pointRadius: 3.5 })] : [])];
 
 function draw(host, rows, datasets, o = {}) {
   const tick = o.tick || (v => v.toLocaleString("en-US"));
@@ -162,7 +174,7 @@ function draw(host, rows, datasets, o = {}) {
       interaction: { mode: "index", intersect: false },
       plugins: {
         legend: { display: datasets.length > 1, position: "bottom", labels: { color: text, boxWidth: 10, boxHeight: 10, padding: 12, font: { size: 11 } } },
-        tooltip: { callbacks: { title: i => o.labels ? i[0].label : day(rows[i[0].dataIndex].date, "ccc, MMM d yyyy"), label: i => `${i.dataset.label}: ${o.tip ? o.tip(i) : tick(Math.round(i.parsed.y * 10) / 10)}` } },
+        tooltip: { filter: i => i.raw != null, callbacks: { title: i => o.labels ? i[0].label : day(rows[i[0].dataIndex].date, "ccc, MMM d yyyy"), label: i => `${i.dataset.label}: ${o.tip ? o.tip(i) : tick(Math.round(i.parsed.y * 10) / 10)}` } },
       },
       scales: {
         x: { stacked: !!o.stacked, grid: { display: false }, ticks: { color: text, maxTicksLimit: 8, maxRotation: 0, autoSkip: true, font: { size: 11 } } },
@@ -180,20 +192,50 @@ function change(k) {
   const now = v.slice(end - 7).filter(x => x != null), base = v.slice(Math.max(0, end - 37), end - 7).filter(x => x != null);
   if (now.length < 4 || base.length < 7) return null;
   const a = mean(now), b = mean(base), sd = Math.sqrt(mean(base.map(x => (x - b) ** 2)));
-  return { now: a, base: b, diff: a - b, steady: Math.abs(a - b) < 0.35 * sd };
+  return { est: isEst(daily.slice(end - 7), k), now: a, base: b, diff: a - b, steady: Math.abs(a - b) < 0.35 * sd };
 }
 function summary(host) {
   const g = el("div", "hv-cards", null, host);
   for (const k of ["sleep_hours", "bedtime", "resting_hr", "hrv_ms", "readiness", "steps"]) {
     const c = change(k), card = el("div", "hv-card", null, g); el("div", "hv-k", M[k].label, card);
     if (!c) { el("div", "hv-v", "–", card); el("div", "hv-d", "Not enough recent days", card); continue; }
-    el("div", "hv-v", show(c.now, k, true), card);
+    const v = el("div", "hv-v" + (c.est ? " is-est" : ""), (c.est ? "≈ " : "") + show(c.now, k, true), card); if (c.est) v.title = `Includes estimated days, ${off(k)}`;
     const up = c.diff > 0, good = M[k].good && (up ? "up" : "down") === M[k].good;
     const size = M[k].clock ? `${Math.round(Math.abs(c.diff) * 60)} min` : show(Math.abs(c.diff), k, true).replace("+", "");
     const word = c.steady ? "About the same as before" : M[k].clock ? `${size} ${up ? "later" : "earlier"}` : `${up ? "▲" : "▼"} ${size}`;
     el("div", "hv-d" + (c.steady || !M[k].good ? "" : good ? " is-good" : " is-bad"), word, card);
   }
   el("p", "hv-note", `Average of the 7 days to ${day(last)}, compared with the 30 days before. Days without data are left out.`, host);
+  scores(host);
+}
+
+// ---------- estimated scores and the Takeout import ----------
+const SCORES = ["readiness", "sleep_score", "cardio_load", "load_ratio"];
+function scores(host) {
+  const bar = el("div", "hv-import", null, host), note = el("p", "hv-note", null, bar), known = SCORES.filter(k => guessed.error[k]);
+  note.textContent = !guessed.through ? "Readiness, sleep score, cardio load and load ratio come from Google Takeout. Import an export to add them."
+    : `Real scores through ${day(guessed.through)}. ` + (known.length ? `Later ones marked ≈ are estimates, replaced at the next import. Average miss on your past days: ${known.map(k => `${M[k].label.toLowerCase()} ${show(guessed.error[k].miss, k === "cardio_load" ? "readiness" : k)}`).join(", ")}.` : "Estimates start once there are more than 40 scored days.");
+  if (app.isMobile) return;
+  const pick = el("input", null, null, bar), b = el("button", "hv-go", "Import Takeout", bar), status = el("p", "hv-note", null, bar);
+  Object.assign(pick, { type: "file", accept: ".zip", multiple: true, hidden: true }); status.setAttribute("role", "status");
+  b.title = "Choose every takeout-….zip file from one Google Takeout export";
+  b.onclick = () => { pick.value = ""; pick.click(); };
+  pick.onchange = () => {
+    if (!pick.files.length) return;
+    const say = (t, bad) => { status.textContent = t; status.classList.toggle("is-bad", !!bad); };
+    try {
+      const { webUtils } = require("electron"), { execFile } = require("child_process"), fs = require("fs");
+      const zips = [...pick.files].map(f => webUtils ? webUtils.getPathForFile(f) : f.path);
+      const python = ["/opt/homebrew/bin/python3", "/usr/local/bin/python3", "/usr/bin/python3"].find(p => fs.existsSync(p)) || "python3";
+      b.disabled = true; say("Importing. This can take a minute.");
+      execFile(python, [app.vault.adapter.getFullPath(`${SYS}/update_health.py`), ...zips], (e, out, err) => {
+        b.disabled = false;
+        const last = t => t.trim().split("\n").pop();
+        say(e ? `Nothing was imported. ${last(err) || e.message}` : last(out), !!e);
+        if (!e) new Notice(last(out), 8000);
+      });
+    } catch (e) { b.disabled = false; say(`Nothing was imported. ${e.message}`, true); }
+  };
 }
 
 // ---------- modes ----------
@@ -209,7 +251,7 @@ if (mode === "charts") {
     charts.splice(0).forEach(c => c && c.destroy()); grid.replaceChildren();
     const n = { "30": 30, "90": 90, "180": 180 }[range] || daily.length, from = Math.max(0, daily.length - n), rows = daily.slice(from);
     const get = k => rows.map(r => num(r, k)), avg = k => rolling(daily, k).slice(from), has = k => rows.some(r => r[k] != null);
-    const trend = (title, k, color, note, o = {}) => { if (has(k)) draw(card(title, note), rows, [dotSet("Each day", get(k), color), lineSet("7-day average", avg(k), color)], { tip: i => show(i.parsed.y, k, true), ...o }); };
+    const trend = (title, k, color, note, o = {}) => { if (has(k)) draw(card(title, note), rows, [...daySets(rows, k, color), lineSet("7-day average", avg(k), color)], { tip: i => show(i.parsed.y, k, true), ...o }); };
 
     trend("Resting heart rate", "resting_hr", C.coral, "Lower usually means better recovered. It often rises with illness, short sleep or alcohol.");
     trend("Heart rate variability", "hrv_ms", C.cyan, "Compare it with your own usual level. A drop often means strain or illness.");
@@ -231,7 +273,7 @@ if (mode === "charts") {
     trend("Sleep score", "sleep_score", C.indigo, null);
     trend("Readiness", "readiness", C.green, "Google's 1–100 score from sleep, HRV and resting heart rate.");
     if (has("steps")) draw(card("Steps", "Fitbit when worn 10+ hours, otherwise your phone.", true), rows, [barSet("Fitbit", rows.map(r => r.steps_source === "Fitbit" ? r.steps : null), alpha(C.green, 0.55), { stack: "s" }), barSet("Phone", rows.map(r => r.steps_source === "Phone" ? r.steps : null), alpha(C.grey, 0.55), { stack: "s" }), lineSet("7-day average", avg("steps"), C.amber, { stack: "avg" })], { zero: true, stacked: true, tip: i => Math.round(i.parsed.y).toLocaleString("en-US") });
-    if (has("cardio_load")) draw(card("Cardio load", "How hard your heart worked each day."), rows, [barSet("Each day", get("cardio_load"), alpha(C.coral, 0.5)), lineSet("7-day average", avg("cardio_load"), C.amber)], { zero: true });
+    if (has("cardio_load")) draw(card("Cardio load", "How hard your heart worked each day."), rows, [barSet("Each day", real(rows, "cardio_load"), alpha(C.coral, 0.5), { stack: "s" }), ...(isEst(rows, "cardio_load") ? [barSet("Estimate", rows.map(r => r.est ? r.est.cardio_load : null), alpha(C.coral, 0.22), { stack: "s" })] : []), lineSet("7-day average", avg("cardio_load"), C.amber, { stack: "avg" })], { zero: true, stacked: true });
     if (has("calories_out")) {
       const full = r => r.calories_out != null && (r.wear_hours == null || r.wear_hours >= 10);
       draw(card("Calories burned", "Fitbit estimates, on days worn 10+ hours."), rows, [
@@ -275,7 +317,7 @@ if (mode === "table") {
     if (M[k].tip) el("p", "hv-note", M[k].tip, panel);
     const a = daily.findIndex(r => r[k] != null); let b = daily.length; while (b && daily[b - 1][k] == null) b--;
     const rows = daily.slice(a, b), few = rows.filter(r => r[k] != null).length < 12;
-    draw(el("div", "hv-chart", null, panel), rows, few ? [dotSet(M[k].label, rows.map(r => num(r, k)), color, { pointRadius: 5 })] : [dotSet("Each day", rows.map(r => num(r, k)), color), lineSet("7-day average", rolling(daily, k).slice(a, b), color)],
+    draw(el("div", "hv-chart", null, panel), rows, few ? [dotSet(M[k].label, rows.map(r => num(r, k)), color, { pointRadius: 5 })] : [...daySets(rows, k, color), lineSet("7-day average", rolling(daily, k).slice(a, b), color)],
       { tick: v => show(v, k), tip: i => show(i.parsed.y, k, true) });
   };
   const header = (tr, label, sortKey, title, click, cls) => {
@@ -308,13 +350,13 @@ if (mode === "table") {
     for (const g of sorted(list, g => s.sort === "date" ? g.id : value(g, s.sort))) {
       const tr = el("tr", g.off ? "is-off" : "", null, body), first = el("td", "hv-first", g.name, tr);
       for (const e of events) if (g.row ? e.date === g.id : g.rows.some(r => r.date === e.date)) { const a = el("a", "hv-event internal-link", e.name, first); a.dataset.href = a.href = e.path; }
-      for (const k of cols) { const td = el("td", "is-num" + (k === s.metric ? " is-sel" : ""), show(value(g, k), k), tr); td.dataset.k = k; }
+      for (const k of cols) { const v = value(g, k), est = v != null && isEst(g.row ? [g.row] : g.rows, k), td = el("td", "is-num" + (k === s.metric ? " is-sel" : "") + (est ? " is-est" : ""), (est ? "≈ " : "") + show(v, k), tr); td.dataset.k = k; if (est) td.title = `${g.row ? "Estimate" : "Includes estimated days"}, ${off(k)}`; }
     }
     scroll.replaceChildren(t); scroll.scrollLeft = keep;
-    const off = daily.filter(r => r.date >= firstWorn && !worn(r)).length;
-    foot.textContent = `${daily.length} days, ${day(daily[0].date, "MMM d")} to ${day(last, "MMM d, yyyy")}. ${s.by === "Days" ? `Blank means nothing was recorded; ${off} faded days are when the Fitbit wasn't worn. ${firstWorn < "9999" ? `Before ${day(firstWorn)} there is only phone data.` : ""}` : "Weeks and months show daily averages; workouts are totals."}`;
+    const unworn = daily.filter(r => r.date >= firstWorn && !worn(r)).length;
+    foot.textContent = `${daily.length} days, ${day(daily[0].date, "MMM d")} to ${day(last, "MMM d, yyyy")}. ${s.by === "Days" ? `Blank means nothing was recorded; ${unworn} faded days are when the Fitbit wasn't worn. ${firstWorn < "9999" ? `Before ${day(firstWorn)} there is only phone data.` : ""}` : "Weeks and months show daily averages; workouts are totals."}${Object.keys(guessed.days).length ? " ≈ marks an estimate; the real score replaces it at the next Takeout import." : ""}`;
   };
   choice(bar, "by", ["Days", "Weeks", "Months", "Workouts"].map(x => [x, x]), s.by, v => { s.by = v; s.sort = "date"; s.asc = false; table(); });
   bar.appendChild(groupBar); choice(groupBar, "group", ["All", "Activity", "Sleep", "Recovery", "Body"].map(x => [x, x]), s.group, v => { s.group = v; table(); });
-  table(); plot();
+  scores(root); table(); plot();
 }

@@ -2,7 +2,7 @@
 
 Reviewed on 26 December 2026 by an AI agent that wrote none of the code under `src/`. No human security professional has reviewed this project. Everything was tested with fake data against a mock Google server on Linux.
 
-**What this review does not cover.** The spreadsheet output (`sheet.py`), the `init` command and the Obsidian views were added afterwards, along with two more read-only calls to Google: `rollUp` for heart rate and `list` for exercise. They have their own tests, and both calls go through the same request guard, but they were not part of this review.
+**What this review does not cover.** The spreadsheet output (`sheet.py`), the `init` command and the Obsidian views were added afterwards, along with two more read-only calls to Google: `rollUp` for heart rate and `list` for exercise. They have their own tests, and both calls go through the same request guard, but they were not part of this review. The same goes for the estimates and the **Import Takeout** button, which runs `System/update_health.py` from your vault with Python, on the files you choose. Anyone who can edit that script can change what the button runs.
 
 ## Result
 
